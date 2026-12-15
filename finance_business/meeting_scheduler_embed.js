@@ -758,6 +758,7 @@ const PAGE = String.raw`<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <title>Book a meeting</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -1387,6 +1388,7 @@ const ADMIN_PAGE = String.raw`<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <title>Scheduler admin</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
