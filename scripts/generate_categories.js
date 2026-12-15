@@ -384,6 +384,25 @@ function generateCategoryPage(slug) {
 
   const appCards = apps.map(a => appCard(a)).join("\n");
 
+  // Featured deep-dive page, only on the categories that actually contain it.
+  const featuredHtml = (slug === "embeddable_widgets" || slug === "finance_business")
+    ? `
+    <!-- Featured page -->
+    <aside class="mb-10 rounded-2xl border border-primary/20 bg-primary/5 p-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-primary mb-2">Deep dive</p>
+      <a href="${BASE_URL}/embeddable-scheduling-widget.html" class="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 group-hover:text-primary transition-colors">Embeddable scheduling widget</h2>
+          <p class="text-sm text-gray-600 mt-1 max-w-2xl">A booking calendar for any page: real weekly availability, timezone-aware slots, a receipt with an .ics, and booking that cannot double-book. Live demo, embed snippet and honest limits.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary whitespace-nowrap">
+          Read the page <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </span>
+      </a>
+    </aside>
+`
+    : "";
+
   // AI badge summary
   const aiApps   = apps.filter(a => a.requiresAI).length;
   const freeApps = count - aiApps;
@@ -432,6 +451,8 @@ ${navbar()}
       </div>
     </header>
 
+    ${featuredHtml}
+
     <!-- App grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       ${appCards}
@@ -479,6 +500,7 @@ function generateSitemap() {
     { loc: BASE_URL + "/contact.html",      priority: "0.4", freq: "monthly" },
     { loc: BASE_URL + "/privacy.html",      priority: "0.3", freq: "yearly"  },
     { loc: BASE_URL + "/terms.html",        priority: "0.3", freq: "yearly"  },
+    { loc: BASE_URL + "/embeddable-scheduling-widget.html", priority: "0.8", freq: "monthly" },
   ];
 
   const categoryIndexUrls = catSlugs.map(slug => ({

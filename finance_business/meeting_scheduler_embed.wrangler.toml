@@ -1,0 +1,29 @@
+# Meeting Scheduler Embed — deploy config
+#
+#   npm create cloudflare@latest -- --name meeting-scheduler   (or drop this
+#   file next to the worker script and run:)
+#
+#   npx wrangler deploy -c meeting_scheduler_embed.wrangler.toml
+#   npx wrangler secret put ADMIN_KEY -c meeting_scheduler_embed.wrangler.toml
+#
+# The Durable Object is what makes booking atomic: one instance per calendar,
+# so two bookers cannot both take the same slot.
+
+name = "meeting-scheduler"
+main = "meeting_scheduler_embed.js"
+compatibility_date = "2025-01-01"
+
+[[durable_objects.bindings]]
+name = "SCHEDULER"
+class_name = "Scheduler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Scheduler"]
+
+# Optional: confirmation emails through Resend.
+#   npx wrangler secret put RESEND_API_KEY
+#   [vars] FROM_EMAIL, FROM_NAME, NOTIFICATION_EMAIL
+
+[observability]
+enabled = true

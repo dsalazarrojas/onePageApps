@@ -524,6 +524,11 @@
               <p>Deploy with your own Cloudflare account, or publish instantly with GIC hosting — no signup required for either.</p>
             </div>
 
+            <div id="deploy-binding-note" class="mt-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              <strong class="font-semibold">Needs a Durable Object binding.</strong> The one-click deploys above upload the script without Wrangler config, so they cannot register the <code>SCHEDULER</code> Durable Object this app needs. Deploy it with Wrangler using <code>meeting_scheduler_embed.wrangler.toml</code>.
+              <a href="embeddable-scheduling-widget.html#deploy" class="font-semibold underline">Step-by-step deploy guide &rarr;</a>
+            </div>
+
             <div id="ai-only-deploy-details" class="hidden text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <p>This app is generated with AI, so there is no fixed source to deploy yet.</p>
               <a id="ai-only-deploy-link" href="#" class="btn-primary mt-5 w-full">
@@ -952,6 +957,11 @@
       $('ai-only-deploy-details').classList.toggle('hidden', !isAiOnly);
       $('ai-only-deploy-link').href = generateHref;
       $('deploy-actions').classList.toggle('hidden', isAiOnly);
+      const bindingNote = $('deploy-binding-note');
+      if (bindingNote) {
+        const needsDo = app.workerScriptName === 'meeting_scheduler_embed' || app.id === 'meeting_scheduler_embed--finance_business';
+        bindingNote.classList.toggle('hidden', isAiOnly || !needsDo);
+      }
       ['copy-script-btn', 'deploy-byo-btn', 'deploy-gic-btn', 'deploy-source-link'].forEach((id) => {
         $(id).classList.toggle('hidden', isAiOnly);
       });

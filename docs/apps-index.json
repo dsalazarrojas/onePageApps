@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-17T07:10:47.686Z",
+  "generatedAt": "2026-12-15T23:28:06.769Z",
   "totalApps": 208,
   "apps": [
     {
@@ -4493,7 +4493,7 @@
       "name": "Meeting Scheduler",
       "category": "finance_business",
       "categoryDisplay": "Finance & Business",
-      "description": "Calendly-lite: pick slots, store availability in KV",
+      "description": "Embeddable scheduling widget: weekly availability, no double-booking",
       "systemImage": "dollarsign.circle",
       "workerScriptName": "meeting_scheduler_embed",
       "scriptPath": "finance_business/meeting_scheduler_embed.js",
@@ -4510,14 +4510,14 @@
         "scheduler",
         "finance",
         "business",
-        "calendly",
-        "lite",
-        "pick",
-        "slots",
-        "store",
+        "embeddable",
+        "scheduling",
+        "widget",
+        "weekly",
         "availability",
-        "kv",
-        "embed"
+        "no",
+        "double",
+        "booking"
       ]
     },
     {

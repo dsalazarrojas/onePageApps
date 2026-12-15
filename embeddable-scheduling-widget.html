@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GDJKPK590J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GDJKPK590J');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embeddable Scheduling Widget — Free, Deploy to Cloudflare</title>
+  <meta name="description" content="Free embeddable scheduling widget: weekly availability, timezone-aware slots, a receipt and an .ics, no double-booking. One iframe, deploy to Cloudflare." />
+  <link rel="canonical" href="https://onePageApps.gic.mx/embeddable-scheduling-widget.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Embeddable Scheduling Widget — Free, Deploy to Cloudflare" />
+  <meta property="og:description" content="Paste a booking calendar into any page. Real availability, real timezones, a receipt for the booker, and no double-booking." />
+  <meta property="og:url" content="https://onePageApps.gic.mx/embeddable-scheduling-widget.html" />
+  <meta property="og:image" content="https://onePageApps.gic.mx/assets/embeddable-scheduling-widget.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Embeddable Scheduling Widget — Free, Deploy to Cloudflare" />
+  <meta name="twitter:description" content="Paste a booking calendar into any page. Real availability, real timezones, a receipt for the booker, and no double-booking." />
+  <meta name="twitter:image" content="https://onePageApps.gic.mx/assets/embeddable-scheduling-widget.png" />
+  <script>if(localStorage.getItem('gic-theme')==='dark'||(!localStorage.getItem('gic-theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#ec5b13'},fontFamily:{sans:['Public Sans','sans-serif']}}}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align: middle; }
+    .sched-frame { width: 100%; border: 0; display: block; min-height: 620px; }
+    .snippet { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.7; }
+    code { overflow-wrap: anywhere; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"SoftwareApplication","name":"Embeddable Scheduling Widget","applicationCategory":"BusinessApplication","operatingSystem":"Cloudflare Workers","url":"https://onePageApps.gic.mx/embeddable-scheduling-widget.html","description":"A free embeddable meeting scheduler: weekly availability, timezone-aware slots, a confirmation receipt with an .ics file, and atomic booking that cannot double-book a slot.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://onePageApps.gic.mx/"},
+      {"@type":"ListItem","position":2,"name":"Embeddable Widgets","item":"https://onePageApps.gic.mx/categories/embeddable-widgets.html"},
+      {"@type":"ListItem","position":3,"name":"Embeddable Scheduling Widget","item":"https://onePageApps.gic.mx/embeddable-scheduling-widget.html"}
+    ]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Is this a free Calendly alternative?","acceptedAnswer":{"@type":"Answer","text":"It is a free scheduling widget template you deploy to your own Cloudflare account. It covers the core loop — availability, booking, confirmation, cancellation — and deliberately skips Calendly's extras such as reminder emails, two-way Google or Outlook sync, team round-robin and payments. If you need those, use Calendly."}},
+      {"@type":"Question","name":"Do people booking a meeting need an account?","acceptedAnswer":{"@type":"Answer","text":"No. The booker picks a day and a time, types a name (required), optionally an email and a note, and gets a receipt with a reference. There is no login, no password and no signup."}},
+      {"@type":"Question","name":"Can I embed it in WordPress, Squarespace, Webflow or Wix?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is an iframe, so it works in any Custom HTML block, embed block or code block. Two lines: the iframe and a small script that keeps the height in sync, so the calendar never scrolls inside a fixed box."}},
+      {"@type":"Question","name":"Does it sync with Google Calendar or Outlook?","acceptedAnswer":{"@type":"Answer","text":"No two-way sync. The booker and the host each get an .ics file that opens in Google Calendar, Apple Calendar or Outlook, and the host can export all bookings as CSV. A booking does not create a Google Calendar event automatically."}},
+      {"@type":"Question","name":"What happens if two people pick the same time?","acceptedAnswer":{"@type":"Answer","text":"One booking is accepted and the other person is told the time was just taken, with a refreshed list of open slots. Bookings go through a Durable Object, one instance per calendar, so the check and the write are serialized. Tested with 15 simultaneous requests: exactly one booking."}},
+      {"@type":"Question","name":"Does it send confirmation emails?","acceptedAnswer":{"@type":"Answer","text":"Only if you configure it. With a Resend API key, a from-address and a host notification address set as secrets, the booker and the host both get an email. Without those, the receipt says no email was sent and offers the .ics download instead. The demo on this page runs without email keys, so you can see the honest version."}},
+      {"@type":"Question","name":"How does it handle timezones?","acceptedAnswer":{"@type":"Answer","text":"Slots are stored as UTC instants and generated from the host's weekly hours in the host's timezone. The booker sees times in their own timezone, can switch zones, and the host's zone is shown. The admin list is rendered in host time."}},
+      {"@type":"Question","name":"Where are the bookings stored?","acceptedAnswer":{"@type":"Answer","text":"In a Durable Object inside your own Cloudflare account — no external database, no third-party CRM. The host view is gated by an ADMIN_KEY secret; there is no public bookings endpoint."}},
+      {"@type":"Question","name":"Can I use my own domain?","acceptedAnswer":{"@type":"Answer","text":"The worker is published on a workers.dev URL. Because it lives in your Cloudflare account, you can attach a custom domain from the same dashboard. The workers.dev path is the one tested end to end."}},
+      {"@type":"Question","name":"What data does the widget collect?","acceptedAnswer":{"@type":"Answer","text":"A booking stores the name, an optional email, an optional note, the chosen time and a reference. The widget itself loads no analytics. This page counts completed demo bookings in aggregate only — no names or emails."}}
+    ]}
+  ]}
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2.5 font-bold text-primary">
+        <span class="material-symbols-outlined">widgets</span>
+        One-Page Apps
+      </a>
+      <nav class="hidden items-center gap-4 text-sm md:flex">
+        <a href="index.html" class="text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Home</a>
+        <a href="browse.html" class="text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Browse</a>
+        <a href="generate.html" class="text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Generate</a>
+        <a href="categories/embeddable-widgets.html" class="font-semibold text-primary">Widgets</a>
+        <a href="about.html" class="text-slate-600 transition-colors hover:text-primary dark:text-slate-300">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-900">
+          <span class="material-symbols-outlined text-[22px] dark:hidden">light_mode</span>
+          <span class="material-symbols-outlined hidden text-[22px] dark:inline">dark_mode</span>
+        </button>
+        <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" id="nav-deploy" class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
+          <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+          Deploy
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+    <!-- Hero -->
+    <section class="pt-7 pb-5 sm:pt-10">
+      <nav class="mb-4 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="index.html" class="hover:text-primary">Home</a></li>
+          <li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+          <li><a href="categories/embeddable-widgets.html" class="hover:text-primary">Embeddable Widgets</a></li>
+          <li><span class="material-symbols-outlined text-xs">chevron_right</span></li>
+          <li class="font-medium text-slate-900 dark:text-slate-200">Scheduling widget</li>
+        </ol>
+      </nav>
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary"></span>
+            Embeddable widget · scheduling
+          </p>
+          <h1 class="text-4xl font-extrabold leading-[1.04] tracking-tight text-slate-900 sm:text-[46px] dark:text-white">
+            Embeddable scheduling widget
+          </h1>
+          <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+            A booking calendar you paste into any page: weekly availability in your timezone, a receipt for the booker,
+            an <code class="rounded bg-slate-200/70 px-1 py-0.5 text-[0.9em] dark:bg-slate-800">.ics</code> file — and no way to double-book.
+            Free, and it runs on your own Cloudflare account.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+          <a href="#embed" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <span class="material-symbols-outlined text-[18px]">code</span>
+            Embed snippet
+          </a>
+          <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" class="deploy-cta inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-105">
+            <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+            Deploy this widget
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live widget, above the fold -->
+    <section id="demo" class="mb-16">
+      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_80px_-50px_rgba(15,23,42,0.5)] dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
+          <p class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Live demo — book a real time, it is a real booking
+          </p>
+          <p id="demo-count" class="hidden text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <iframe
+          id="sched-frame"
+          class="sched-frame"
+          src="https://onepageapps-scheduler.dsalazar.workers.dev/embed?cal=discovery&theme=light"
+          title="Live embeddable scheduling widget demo"
+          loading="eager"
+        ></iframe>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        This is the widget itself, not a screenshot — the same iframe you get below. It is deployed on a real Cloudflare
+        Worker with a real Durable Object. Cancel the booking afterwards with the reference on the receipt; that frees
+        the slot for the next visitor.
+      </p>
+    </section>
+
+    <!-- What happens when someone books -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">What the booker gets</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">No account, no password, no “check your inbox” dead end. Three things, all on screen:</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <span class="material-symbols-outlined text-2xl text-primary">receipt_long</span>
+          <h3 class="mt-3 font-bold">A receipt</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Who, when, how long, in which timezone, and a reference. It looks like something you can screenshot and keep.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <span class="material-symbols-outlined text-2xl text-primary">event_available</span>
+          <h3 class="mt-3 font-bold">An .ics file</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">One tap adds the meeting to Google Calendar, Apple Calendar or Outlook. No OAuth, no calendar permissions.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <span class="material-symbols-outlined text-2xl text-primary">event_busy</span>
+          <h3 class="mt-3 font-bold">A way out</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">The receipt carries a cancel button. Cancelling frees the slot immediately, so the calendar stays true.</p>
+        </article>
+      </div>
+      <div class="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+        <strong class="font-semibold">Email is optional and never faked.</strong> If the host has not configured a mail provider,
+        the receipt says “no email was sent” and points at the .ics instead of pretending a confirmation is on its way.
+        The demo above runs without email keys so you can see that version.
+      </div>
+    </section>
+
+    <!-- What the host gets -->
+    <section class="mb-16 grid gap-8 lg:grid-cols-2">
+      <div class="min-w-0">
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">What the host gets</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">
+          One admin URL, protected by a secret you set. Bookings appear immediately, in your timezone, with CSV export.
+        </p>
+        <ul class="mt-5 space-y-3 text-sm leading-relaxed">
+          <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span><span><strong class="font-semibold">Weekly availability, not one-off slots.</strong> Pick days, a window, an optional lunch break, a slot length and a minimum notice. Past days drop off on their own.</span></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span><span><strong class="font-semibold">Bookings list + CSV.</strong> Host time on the left, email and note on the right, one click to cancel or grab an .ics.</span></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span><span><strong class="font-semibold">No public booking list.</strong> The old version exposed every booker's name and email at a guessable URL. This one returns 401 without the key.</span></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span><span><strong class="font-semibold">Nothing to host.</strong> No database, no server, no cron. The Durable Object is the storage.</span></li>
+        </ul>
+      </div>
+      <div class="min-w-0 rounded-3xl border border-slate-200 bg-slate-900 p-6 text-slate-100 shadow-xl dark:border-slate-800">
+        <div class="mb-4 flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-400/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+          <span class="ml-2 text-[11px] font-semibold uppercase tracking-widest text-slate-400">/admin</span>
+        </div>
+        <pre class="snippet overflow-x-auto whitespace-pre text-slate-300">WHEN (HOST TIME)        NAME            REF
+Wed, Dec 16, 9:00 AM    Ada Lovelace    c4d323cd012d8abf   cancel  .ics
+Thu, Dec 17, 9:30 AM    Grace Hopper    217cdc53400abaf7   cancel  .ics
+Fri, Dec 18, 10:00 AM   Alan Turing     9f21b0e4c7d5a2e1   cancel  .ics</pre>
+        <p class="mt-4 text-xs leading-relaxed text-slate-400">
+          Real output shape from the tested build. Names shown are the ones used during the end-to-end test run.
+        </p>
+      </div>
+    </section>
+
+    <!-- Embed -->
+    <section id="embed" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How to embed it</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">Two lines. Paste them into a Custom HTML block, an embed block, or straight into your template.</p>
+      <div class="mt-6 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 dark:border-slate-800">
+        <div class="flex items-center justify-between border-b border-slate-700/60 px-4 py-2">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">HTML</span>
+          <button id="copy-embed" type="button" class="rounded-lg border border-slate-600 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-primary hover:text-primary">Copy</button>
+        </div>
+        <pre id="embed-code" class="snippet overflow-x-auto whitespace-pre px-4 py-4 text-slate-200">&lt;iframe src="https://YOUR-WORKER.workers.dev/embed?cal=discovery"
+        style="width:100%;border:0;height:720px"
+        title="Book a meeting" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script src="https://YOUR-WORKER.workers.dev/embed.js" async&gt;&lt;/script&gt;</pre>
+      </div>
+      <div class="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <p class="font-semibold">Auto height</p>
+          <p class="mt-1 text-slate-600 dark:text-slate-400"><code>embed.js</code> resizes the frame as the widget changes state, so the receipt is never cut off.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <p class="font-semibold">One calendar per <code>?cal=</code></p>
+          <p class="mt-1 text-slate-600 dark:text-slate-400">Use <code>?cal=discovery</code>, <code>?cal=support</code> and so on to run separate books with separate hours.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <p class="font-semibold">Theme aware</p>
+          <p class="mt-1 text-slate-600 dark:text-slate-400"><code>?theme=dark</code> or <code>?theme=light</code>; with neither it follows the visitor's system setting.</p>
+        </div>
+      </div>
+      <p class="mt-3 break-words text-xs text-slate-500 dark:text-slate-500 [overflow-wrap:anywhere]">
+        The demo at the top of this page is exactly this snippet, pointed at
+        <code class="rounded bg-slate-200/70 px-1 dark:bg-slate-800">onepageapps-scheduler.dsalazar.workers.dev/embed?cal=discovery</code>.
+      </p>
+    </section>
+
+    <!-- Deploy -->
+    <section id="deploy" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How to deploy it</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+        Three commands, your own Cloudflare account, no database to buy. This is the path that was tested end to end.
+      </p>
+      <ol class="mt-6 space-y-4">
+        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">1</span>
+            <p class="font-semibold">Get the worker + its config</p>
+          </div>
+          <p class="mt-2 pl-10 text-sm text-slate-600 dark:text-slate-400">
+            From the <a class="font-semibold text-primary hover:underline" href="preview.html?id=meeting_scheduler_embed--finance_business">widget page</a>:
+            copy <code>meeting_scheduler_embed.js</code> and <code>meeting_scheduler_embed.wrangler.toml</code>. The config declares the
+            Durable Object binding — that binding is what makes booking atomic.
+          </p>
+        </li>
+        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">2</span>
+            <p class="font-semibold">Deploy and set the admin secret</p>
+          </div>
+          <pre class="snippet mt-3 ml-10 max-w-[calc(100%-2.5rem)] overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-slate-200">npx wrangler deploy -c meeting_scheduler_embed.wrangler.toml
+npx wrangler secret put ADMIN_KEY</pre>
+        </li>
+        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">3</span>
+            <p class="font-semibold">Set your hours</p>
+          </div>
+          <p class="mt-2 pl-10 text-sm text-slate-600 dark:text-slate-400">
+            Open <code>/admin?cal=discovery&amp;key=YOUR_KEY</code>, set days, window, slot length and timezone, save. The calendar is live at
+            <code>/embed?cal=discovery</code> immediately.
+          </p>
+        </li>
+      </ol>
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-100 p-5 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <strong class="font-semibold">One honest wrinkle:</strong> this app needs a Durable Object binding, and the site's one-click
+        “hosted deploy” uploads a script with no bindings. For this widget, use wrangler (above) or add the binding by hand in the
+        dashboard. We tested the wrangler path; we did not test a dashboard-only deploy.
+      </div>
+    </section>
+
+    <!-- Limits -->
+    <section id="limits" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Limits, stated plainly</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+        A scheduling widget that quietly double-books is worse than none, and a page that promises reminders it does not send is
+        worse than that. So, from the audit of this build:
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-500/30 dark:bg-emerald-500/5">
+          <h3 class="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300">
+            <span class="material-symbols-outlined text-[20px]">verified</span> Tested and working
+          </h3>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-emerald-950/80 dark:text-emerald-100/80">
+            <li>Double-booking is impossible: 15 simultaneous bookings on one slot produced exactly one booking.</li>
+            <li>Past, weekend and off-grid times are rejected server-side, not just hidden.</li>
+            <li>Booker's timezone, switchable, with the host's zone shown on the receipt.</li>
+            <li>Receipt with reference, .ics download, and cancel-by-reference.</li>
+            <li>Embed in a blank page at another origin, book end to end, frame resizes.</li>
+            <li>360px wide: no horizontal scroll, 48px slot buttons, 42px calendar cells.</li>
+            <li>Light and dark, checked in both.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="flex items-center gap-2 font-bold">
+            <span class="material-symbols-outlined text-[20px] text-slate-400">block</span> Not in this build
+          </h3>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <li><strong class="text-slate-800 dark:text-slate-200">No reminders.</strong> Nothing is emailed before the meeting.</li>
+            <li><strong class="text-slate-800 dark:text-slate-200">No two-way calendar sync.</strong> .ics and CSV only; no Google/Outlook event is created for the host.</li>
+            <li><strong class="text-slate-800 dark:text-slate-200">No payments or deposits.</strong></li>
+            <li><strong class="text-slate-800 dark:text-slate-200">No team round-robin</strong> or merged availability across hosts.</li>
+            <li><strong class="text-slate-800 dark:text-slate-200">No recurring meetings</strong>, buffer times or custom questions.</li>
+            <li><strong class="text-slate-800 dark:text-slate-200">Email needs a Resend key</strong> — without it, the receipt says so.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Questions people actually ask</h2>
+      <div class="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        <details class="group p-5" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Is this a free Calendly alternative?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">For the core loop — availability, booking, confirmation, cancellation — yes, and it is free to self-host. It deliberately skips Calendly's extras: reminders, two-way Google/Outlook sync, round-robin teams, payments. If you need those, use Calendly.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Do bookers need an account?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">No. A name is required, email and note are optional, and there is no login or signup anywhere in the flow.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Can I put it in WordPress, Squarespace, Webflow or Wix?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Anywhere you can paste HTML — a Custom HTML block, an embed block or a code block. It is one iframe plus a small script that keeps the height right.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Does it sync with Google Calendar or Outlook?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">No two-way sync. The booker gets an .ics file, and the host can export all bookings as CSV. A booking does not create a Google Calendar event for the host automatically.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">What happens if two people click the same time?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">One gets the slot, the other is told it was just taken and sees a refreshed list. Bookings go through a Durable Object (one per calendar) so the check and the write cannot interleave. The 15-request race test produced exactly one booking.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Will it email me and the booker?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Only if you add a Resend API key, a from-address and (optionally) a notification address as secrets. Without them the receipt states that no email was sent and offers the .ics download. The demo on this page has no mail keys.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">How are timezones handled?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Slots are UTC instants generated from your weekly hours in your timezone. The booker sees their own zone, can switch it, and the receipt names the zone. Your admin list is in your zone.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Where do the bookings live?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">In a Durable Object in your Cloudflare account. No external database, no CRM, no public list of bookers.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Can I use my own domain?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">The worker ships on a workers.dev URL. Since it is in your account, you can attach a custom domain from Cloudflare. The workers.dev path is the one tested here.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">What data does it collect about bookers?<span class="material-symbols-outlined text-slate-400 transition group-open:rotate-45">add</span></summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Name, optional email, optional note, chosen time, reference. The widget loads no analytics. This page only counts completed demo bookings in aggregate — no names, no emails.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-2xl font-bold tracking-tight">Take the calendar you just used</h2>
+      <p class="mx-auto mt-2 max-w-xl text-slate-600 dark:text-slate-400">Same code, your Cloudflare account, your hours. Free template, no signup on this site.</p>
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" class="deploy-cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20">
+          <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+          Deploy this widget
+        </a>
+        <a href="categories/embeddable-widgets.html" class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold dark:border-slate-700">
+          <span class="material-symbols-outlined text-[18px]">widgets</span>
+          All 40 embeddable widgets
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-500 dark:text-slate-500">Also in <a href="categories/finance-business.html" class="underline hover:text-primary">Finance &amp; Business</a>.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-500 dark:text-slate-400 sm:px-6 lg:flex-row lg:px-8">
+      <p>&copy; 2026 onePageApps.gic.mx — free one-page web apps</p>
+      <nav class="flex flex-wrap gap-4">
+        <a href="index.html" class="transition-colors hover:text-primary">Home</a>
+        <a href="browse.html" class="transition-colors hover:text-primary">Browse</a>
+        <a href="generate.html" class="transition-colors hover:text-primary">Generate</a>
+        <a href="categories/embeddable-widgets.html" class="transition-colors hover:text-primary">Embeddable widgets</a>
+        <a href="contact.html" class="transition-colors hover:text-primary">Contact</a>
+        <a href="privacy.html" class="transition-colors hover:text-primary">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://onepageapps-scheduler.dsalazar.workers.dev/embed.js" async></script>
+  <script>
+    (function () {
+      const frame = document.getElementById('sched-frame');
+      const base = 'https://onepageapps-scheduler.dsalazar.workers.dev/embed?cal=discovery';
+      const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params || {}); };
+
+      function widgetTheme() {
+        return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      }
+      function setFrameTheme() {
+        const next = base + '&theme=' + widgetTheme();
+        if (frame.getAttribute('src') !== next) frame.setAttribute('src', next);
+      }
+      setFrameTheme();
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('gic-theme', isDark ? 'dark' : 'light');
+        setFrameTheme();
+      });
+
+      // Aggregate demo signal only: the iframe says "booked", never who.
+      window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.type !== 'opa-scheduler' || data.event !== 'booked') return;
+        track('demo_booking_completed', { widget: 'meeting_scheduler_embed' });
+      });
+
+      // Aggregate counter, no identities.
+      fetch('https://onepageapps-scheduler.dsalazar.workers.dev/api/stats?cal=discovery', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          if (!data || !data.ok || typeof data.bookings !== 'number') return;
+          const el = document.getElementById('demo-count');
+          el.textContent = data.bookings + (data.bookings === 1 ? ' booking made here' : ' bookings made here') + ' — names never leave the calendar';
+          el.classList.remove('hidden');
+        })
+        .catch(() => {});
+
+      const embedCode = document.getElementById('embed-code').textContent;
+      document.getElementById('copy-embed').addEventListener('click', async () => {
+        const btn = document.getElementById('copy-embed');
+        try {
+          await navigator.clipboard.writeText(embedCode);
+          btn.textContent = 'Copied';
+          track('embed_copy_click', { source: 'scheduling_widget_page' });
+        } catch (err) {
+          btn.textContent = 'Select the code above';
+        }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
+      });
+
+      document.querySelectorAll('.deploy-cta').forEach((link) => {
+        link.addEventListener('click', () => track('deploy_cta_click', { source: 'scheduling_widget_page', type: 'template' }));
+      });
+    })();
+  </script>
+</body>
+</html>
