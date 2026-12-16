@@ -134,10 +134,10 @@
     textarea.remove();
   }
 
-  function track(eventName, params = {}) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
-    }
+  function track() {
+    // Custom GA4 events were retired when the site moved to cookieless
+    // Cloudflare Web Analytics (automatic edge injection). Existing callers
+    // stay as guarded no-ops.
   }
 
   window.OnePageAppsShared = {
