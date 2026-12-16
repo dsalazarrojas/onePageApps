@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GDJKPK590J"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-GDJKPK590J');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Embeddable Scheduling Widget — Free, Deploy to Cloudflare</title>
@@ -414,7 +407,8 @@ npx wrangler secret put ADMIN_KEY</pre>
     (function () {
       const frame = document.getElementById('sched-frame');
       const base = 'https://onepageapps-scheduler.dsalazar.workers.dev/embed?cal=discovery';
-      const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params || {}); };
+      // Custom GA4 events were retired with the cookieless Cloudflare Web Analytics switch.
+      const track = () => {};
 
       function widgetTheme() {
         return document.documentElement.classList.contains('dark') ? 'dark' : 'light';

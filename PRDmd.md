@@ -39,7 +39,7 @@ Build a static GitHub Pages website at `onePageApps.gic.mx` that showcases, lets
 | **Companion app** | `gicFormsForCloudflare` (macOS) | `oneTimeUseWebApp` (iOS/macOS) |
 | **App ↔ Site sync** | App fetches `forms-index.json` from `forms.gic.mx` | App fetches `apps-index.json` from `onePageApps.gic.mx` |
 | **Hosting** | GitHub Pages + custom domain (CNAME) | GitHub Pages + custom domain (CNAME) |
-| **Analytics** | GA4 (G-KE41D4D58D) | GA4 (new property, TBD) |
+| **Analytics** | Cloudflare Web Analytics (automatic, cookieless) | Cloudflare Web Analytics (automatic, cookieless) |
 | **Design system** | Tailwind CDN, Public Sans, Material Symbols, orange primary `#ec5b13` | Same design system for brand consistency |
 
 ---

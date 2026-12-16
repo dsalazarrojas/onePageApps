@@ -167,16 +167,6 @@ for (const slug of catSlugs) {
 // ---------------------------------------------------------------------------
 // Shared HTML chrome
 // ---------------------------------------------------------------------------
-const GA_ID = ""; // set when analytics property is ready
-
-function gaSnippet() {
-  if (!GA_ID) return "";
-  return `
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
-}
-
 function htmlHead({ title, description, canonical, ogImage = BASE_URL + "/assets/social-preview.svg" }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -208,7 +198,7 @@ function htmlHead({ title, description, canonical, ogImage = BASE_URL + "/assets
   <style>
     body { font-family: 'Public Sans', sans-serif; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-  </style>${gaSnippet()}
+  </style>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">`;
 }
