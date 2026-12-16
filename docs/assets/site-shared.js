@@ -1,6 +1,17 @@
 (function () {
   const DEFAULT_BRIDGE_URL = 'https://onepageapps-bridge.dsalazar.workers.dev';
 
+  const EVENT_COUNTER_URL = 'https://f.gic.mx/e';
+  const EVENT_COUNTER_SITE = 'onepageapps';
+  const EVENT_COUNTER_EVENTS = Object.freeze(new Set([
+    'demo_booking_completed',
+    'app_deploy_gic',
+    'app_deploy_byo',
+    'embed_copied',
+    'generate_cta_click',
+    'deploy_cta_click'
+  ]));
+
   const STORAGE_KEYS = Object.freeze({
     bridgeUrl: 'opa-bridge-url',
     jwt: 'opa-jwt',
@@ -134,10 +145,17 @@
     textarea.remove();
   }
 
-  function track() {
-    // Custom GA4 events were retired when the site moved to cookieless
-    // Cloudflare Web Analytics (automatic edge injection). Existing callers
-    // stay as guarded no-ops.
+  function track(eventName) {
+    // Fire-and-forget server-side conversion counter (counts only; no identifiers,
+    // cookies or consent banner). Other event names remain no-ops.
+    if (!EVENT_COUNTER_EVENTS.has(eventName)) return;
+    try {
+      if (typeof navigator === 'undefined' || typeof navigator.sendBeacon !== 'function') return;
+      const payload = JSON.stringify({ site: EVENT_COUNTER_SITE, event: eventName });
+      navigator.sendBeacon(EVENT_COUNTER_URL, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+    } catch (_) {
+      // Counting must never block navigation or break the page.
+    }
   }
 
   window.OnePageAppsShared = {
