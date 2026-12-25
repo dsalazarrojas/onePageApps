@@ -148,7 +148,7 @@ function pageHTML() {
   const params = new URLSearchParams(location.search);
   const isEmbed = params.get('embed') === '1';
   const samples = {
-    javascript: 'async function loadUser(id) {\n  const response = await fetch('/api/users/' + id);\n  if (!response.ok) throw new Error("Request failed");\n  return response.json();\n}\n\nloadUser(42).then(console.log);',
+    javascript: 'async function loadUser(id) {\n  const response = await fetch(\'/api/users/\' + id);\n  if (!response.ok) throw new Error("Request failed");\n  return response.json();\n}\n\nloadUser(42).then(console.log);',
     html: '<section class="hero">\n  <h1>Launch checklist</h1>\n  <p>Ship a polished snippet viewer without third-party assets.</p>\n</section>',
     css: '.badge {\n  display: inline-flex;\n  padding: 0.5rem 0.75rem;\n  border-radius: 999px;\n  background: linear-gradient(135deg, #2563eb, #7c3aed);\n  color: white;\n}',
     json: '{\n  "title": "Sprint review",\n  "owner": "Avery",\n  "items": ["Velocity", "Risks", "Decisions"],\n  "published": true\n}'
@@ -311,7 +311,7 @@ function pageHTML() {
   function update() {
     const cfg = currentConfig();
     const encoded = encodeURIComponent(JSON.stringify(cfg));
-    const snippet = '<script src="' + location.origin + '/widget.js" data-config="' + encoded + '"><\\/script>';
+    const snippet = '<script src="' + location.origin + '/widget.js" data-config="' + encoded + '"><\/script>';
     document.getElementById('output').textContent = snippet;
     document.getElementById('preview').src = '/?embed=1&config=' + encoded;
   }

@@ -331,8 +331,8 @@ function serveMainPage() {
     function decodeToken() {
       var token = tokenInput.value.trim();
       if (!token) {
-        headerOutput.textContent = '{\n  "alg": "—",\n  "typ": "JWT"\n}';
-        payloadOutput.textContent = '{\n  "sub": "—"\n}';
+        headerOutput.textContent = '{\\n  "alg": "—",\\n  "typ": "JWT"\\n}';
+        payloadOutput.textContent = '{\\n  "sub": "—"\\n}';
         signatureOutput.textContent = 'Paste a token to inspect signature segment details.';
         claimsBody.innerHTML = '<tr><td colspan="3" class="muted">Decode a JWT to inspect claim details.</td></tr>';
         setBadge('Valid structure');

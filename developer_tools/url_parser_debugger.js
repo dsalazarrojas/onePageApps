@@ -357,7 +357,7 @@ function serveMainPage() {
 
     function safeDecode(value) {
       try {
-        return decodeURIComponent(String(value).replace(/\+/g, '%20'));
+        return decodeURIComponent(String(value).replace(/\\+/g, '%20'));
       } catch (error) {
         return '(invalid encoding) ' + value;
       }
@@ -376,7 +376,7 @@ function serveMainPage() {
         return '';
       }
       try {
-        return decodeURIComponent(rawValue.replace(/\+/g, '%20'));
+        return decodeURIComponent(rawValue.replace(/\\+/g, '%20'));
       } catch (error) {
         return rawValue;
       }

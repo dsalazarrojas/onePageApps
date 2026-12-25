@@ -601,8 +601,8 @@
   <script src="assets/site-shared.js"></script>
   <script>
     const INDEX_URL = '/docs/apps-index.json';
-    const GITHUB_RAW = 'https://raw.githubusercontent.com/gic-mx/onePageApps/main/';
-    const GITHUB_BLOB = 'https://github.com/gic-mx/onePageApps/blob/main/';
+    const GITHUB_RAW = 'https://raw.githubusercontent.com/dsalazarrojas/onePageApps/main/';
+    const GITHUB_BLOB = 'https://github.com/dsalazarrojas/onePageApps/blob/main/';
     const SITE_ORIGIN = 'https://onePageApps.gic.mx';
     const SOCIAL_IMAGE = `${SITE_ORIGIN}/assets/social-preview.svg`;
     const CLOUDFLARE_DASHBOARD = 'https://dash.cloudflare.com/';
@@ -692,7 +692,7 @@
     }
 
     function githubHistoryUrl(path) {
-      return `https://github.com/gic-mx/onePageApps/commits/main/${String(path || '').replace(/^\/+/, '')}`;
+      return `https://github.com/dsalazarrojas/onePageApps/commits/main/${String(path || '').replace(/^\/+/, '')}`;
     }
 
     function nativeAppDeepLink(app) {
@@ -944,32 +944,69 @@
       return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body>${trimmed}</body></html>`;
     }
 
-    function decodeQuotedString(value, quote) {
-      if (quote === '`') return value;
-      return value
-        .replace(/\\n/g, '\n')
-        .replace(/\\r/g, '\r')
-        .replace(/\\t/g, '\t')
-        .replace(/\\'/g, "'")
-        .replace(/\\"/g, '"')
-        .replace(/\\\\/g, '\\');
+    const DEMO_ORIGIN = 'https://your-worker.workers.dev';
+
+    // Runs a worker's GET / and returns the HTML it serves ('' if it serves none).
+    // It is copied into a sandboxed iframe with toString(), so it must stay self-contained.
+    async function runWorkerGet(source, url) {
+      const store = new Map();
+      const kv = {
+        get: async (key) => store.get(key) ?? null,
+        put: async (key, value) => { store.set(key, value); },
+        delete: async (key) => { store.delete(key); },
+        list: async () => ({ keys: [], list_complete: true })
+      };
+      const env = { DATA: kv, SUBMISSIONS: kv, SURVEY_KV: kv, WAITLIST: kv };
+      Object.assign(globalThis, env);
+      const demoModule = {};
+      let listener;
+      let pending;
+      const code = source
+        .replace(/export\s+default/, 'demoModule.exports =')
+        .replace(/^export\s+(?=async|class|function|const)/gm, '');
+      new Function('demoModule', 'addEventListener', 'fetch', code)(
+        demoModule,
+        (type, handler) => { if (type === 'fetch') listener = handler; },
+        () => Promise.reject(new Error('No network access in preview'))
+      );
+      const request = new Request(url);
+      const ctx = { waitUntil() {}, passThroughOnException() {} };
+      if (demoModule.exports?.fetch) pending = demoModule.exports.fetch(request, env, ctx);
+      else listener?.({ request, respondWith: (response) => { pending = response; }, ...ctx });
+      const response = await pending;
+      const isPage = response?.status === 200 && /text\/html/i.test(response.headers.get('content-type') || '');
+      return isPage ? response.text() : '';
+    }
+
+    // Demo-only: embed snippets must not point at this site.
+    function prepareDemoHtml(html) {
+      let out = String(html || '').split('${location.origin}').join(DEMO_ORIGIN);
+      if (/\/(widget|embed)\.js/.test(out)) {
+        out = out.replace(/(?<![\w.$])(?:window\.)?location\.origin\b/g, `'${DEMO_ORIGIN}'`);
+      }
+      return ensureDocumentHtml(out);
     }
 
     function extractHtmlFromWorker(source) {
-      const templateCandidates = [...String(source || '').matchAll(/`([\s\S]*?)`/g)]
-        .map((match) => match[1])
-        .filter((candidate) => /<!DOCTYPE html|<html[\s>]|<body[\s>]/i.test(candidate))
-        .sort((a, b) => b.length - a.length);
-      if (templateCandidates.length) {
-        return ensureDocumentHtml(templateCandidates[0]);
-      }
-
-      const quotedCandidates = [...String(source || '').matchAll(/(['"])([\s\S]*?)\1/g)]
-        .map((match) => decodeQuotedString(match[2], match[1]))
-        .filter((candidate) => /<!DOCTYPE html|<html[\s>]|<body[\s>]/i.test(candidate))
-        .sort((a, b) => b.length - a.length);
-
-      return quotedCandidates.length ? ensureDocumentHtml(quotedCandidates[0]) : '';
+      return new Promise((resolve) => {
+        const frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', 'allow-scripts'); // opaque origin: no access to this page
+        frame.style.display = 'none';
+        const done = (html) => {
+          clearTimeout(timer);
+          window.removeEventListener('message', onMessage);
+          frame.remove();
+          resolve(prepareDemoHtml(html));
+        };
+        const onMessage = (event) => {
+          if (event.source === frame.contentWindow) done(event.data);
+        };
+        const timer = setTimeout(done, 5000);
+        window.addEventListener('message', onMessage);
+        frame.srcdoc = `<script>onmessage=async(event)=>{let html='';try{html=await (${runWorkerGet})(event.data,'${DEMO_ORIGIN}/')}catch(error){console.warn(error)}parent.postMessage(html,'*')}<\/script>`;
+        frame.onload = () => frame.contentWindow.postMessage(String(source || ''), '*');
+        document.body.appendChild(frame);
+      });
     }
 
     function revokeCurrentDemoUrl() {
@@ -1030,7 +1067,7 @@
       `;
       try {
         const source = await fetchScript(app);
-        const html = extractHtmlFromWorker(source);
+        const html = await extractHtmlFromWorker(source);
         if (!html) {
           renderDemoFallback(app);
           return;

@@ -272,7 +272,7 @@ function serveMainPage() {
     }
 
     function parseExpression(expression) {
-      var parts = expression.split(/\s+/).filter(Boolean);
+      var parts = expression.split(/\\s+/).filter(Boolean);
       if (parts.length !== 5 && parts.length !== 6) {
         throw new Error('Cron expression must contain 5 fields or 6 fields (with optional seconds).');
       }
@@ -329,7 +329,7 @@ function serveMainPage() {
           throw new Error('Invalid empty segment in ' + def.label.toLowerCase() + ' field.');
         }
 
-        if (/^\*\/\d+$/.test(part)) {
+        if (/^\\*\\/\\d+$/.test(part)) {
           var step = parseInt(part.slice(2), 10);
           if (!step || step < 1) {
             throw new Error('Step values must be greater than zero in the ' + def.label.toLowerCase() + ' field.');
@@ -340,7 +340,7 @@ function serveMainPage() {
           return;
         }
 
-        if (/^\d+-\d+$/.test(part)) {
+        if (/^\\d+-\\d+$/.test(part)) {
           var bounds = part.split('-').map(function (value) { return parseInt(value, 10); });
           if (bounds[0] > bounds[1]) {
             throw new Error('Ranges must be ascending in the ' + def.label.toLowerCase() + ' field.');
@@ -352,7 +352,7 @@ function serveMainPage() {
           return;
         }
 
-        if (/^\d+$/.test(part)) {
+        if (/^\\d+$/.test(part)) {
           var singleValue = parseInt(part, 10);
           validateValue(singleValue, def);
           values.push(normalizeValue(singleValue, def));
@@ -415,13 +415,13 @@ function serveMainPage() {
       if (token === '*') {
         return 'Every ' + def.label.toLowerCase();
       }
-      if (/^\*\/\d+$/.test(token)) {
+      if (/^\\*\\/\\d+$/.test(token)) {
         return 'Every ' + token.slice(2) + ' ' + def.label.toLowerCase() + (token.slice(2) === '1' ? '' : 's');
       }
-      if (/^\d+$/.test(token)) {
+      if (/^\\d+$/.test(token)) {
         return 'Only value ' + token;
       }
-      if (/^\d+-\d+$/.test(token)) {
+      if (/^\\d+-\\d+$/.test(token)) {
         return 'Inclusive range from ' + token.replace('-', ' to ');
       }
       if (token.indexOf(',') !== -1) {
@@ -533,10 +533,10 @@ function serveMainPage() {
       if (!schedule.hasSeconds && minute.any && hour.any && dayOfMonth.any && month.any && dayOfWeek.any) {
         return 'Every minute.';
       }
-      if (!schedule.hasSeconds && /^\*\/\d+$/.test(minute.token) && hour.any && dayOfMonth.any && month.any && dayOfWeek.any) {
+      if (!schedule.hasSeconds && /^\\*\\/\\d+$/.test(minute.token) && hour.any && dayOfMonth.any && month.any && dayOfWeek.any) {
         return 'Every ' + minute.token.slice(2) + ' minutes.';
       }
-      if (schedule.hasSeconds && /^\*\/\d+$/.test(second.token) && minute.any && hour.any && dayOfMonth.any && month.any && dayOfWeek.any) {
+      if (schedule.hasSeconds && /^\\*\\/\\d+$/.test(second.token) && minute.any && hour.any && dayOfMonth.any && month.any && dayOfWeek.any) {
         return 'Every ' + second.token.slice(2) + ' seconds.';
       }
       if (isSingle(hour) && isSingle(minute) && (!schedule.hasSeconds || isSingle(second) || second.token === '—') && dayOfMonth.any && month.any && dayOfWeek.any) {
@@ -571,7 +571,7 @@ function serveMainPage() {
       if (field.any) {
         return 'every ' + unit;
       }
-      if (/^\*\/\d+$/.test(field.token)) {
+      if (/^\\*\\/\\d+$/.test(field.token)) {
         return 'every ' + field.token.slice(2) + ' ' + unit + (field.token.slice(2) === '1' ? '' : 's');
       }
       if (field.values.length === 1) {

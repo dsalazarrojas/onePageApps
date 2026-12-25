@@ -905,7 +905,7 @@ async function serveSearchInterface() {
                     <div class="product-price">\${product.currency} \${product.price}</div>
                     <div class="product-platform">🛒 \${product.platform}</div>
                     <div class="product-rating">
-                        <span class="stars">\${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}</span>
+                        <span class="stars">\${'★'.repeat(Math.floor(product.rating))}\${'☆'.repeat(5-Math.floor(product.rating))}</span>
                         <span>(\${product.reviewCount} reviews)</span>
                     </div>
                     <div class="product-availability">\${product.availability}</div>

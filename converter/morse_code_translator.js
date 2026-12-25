@@ -191,7 +191,7 @@ function serveMainPage() {
 
     function textToMorse(text) {
       const unsupported = [];
-      const words = text.toUpperCase().trim().split(/\s+/).filter(Boolean);
+      const words = text.toUpperCase().trim().split(/\\s+/).filter(Boolean);
       const morseWords = words.map(word => {
         return word.split('').map(char => {
           if (!MORSE_MAP[char]) {
@@ -211,9 +211,9 @@ function serveMainPage() {
     function morseToText(morse) {
       const invalid = [];
       const normalized = morse
-        .replace(/\r?\n/g, ' ')
-        .replace(/\s*\/\s*/g, ' / ')
-        .replace(/\s{2,}/g, ' / ')
+        .replace(/\\r?\\n/g, ' ')
+        .replace(/\\s*\\/\\s*/g, ' / ')
+        .replace(/\\s{2,}/g, ' / ')
         .trim();
 
       if (!normalized) {
@@ -222,7 +222,7 @@ function serveMainPage() {
 
       const words = normalized.split(' / ').filter(Boolean);
       const text = words.map(word => {
-        return word.trim().split(/\s+/).map(token => {
+        return word.trim().split(/\\s+/).map(token => {
           if (!REVERSE_MAP[token]) {
             invalid.push(token);
             return '?';
@@ -285,9 +285,9 @@ function serveMainPage() {
       }
 
       const normalized = source
-        .replace(/\r?\n/g, ' ')
-        .replace(/\s*\/\s*/g, ' / ')
-        .replace(/\s{2,}/g, ' / ')
+        .replace(/\\r?\\n/g, ' ')
+        .replace(/\\s*\\/\\s*/g, ' / ')
+        .replace(/\\s{2,}/g, ' / ')
         .trim();
 
       audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
@@ -300,7 +300,7 @@ function serveMainPage() {
       const words = normalized.split(' / ').filter(Boolean);
 
       words.forEach((word, wordIndex) => {
-        const letters = word.trim().split(/\s+/).filter(Boolean);
+        const letters = word.trim().split(/\\s+/).filter(Boolean);
         letters.forEach((letter, letterIndex) => {
           const symbols = letter.split('');
           symbols.forEach((symbol, symbolIndex) => {

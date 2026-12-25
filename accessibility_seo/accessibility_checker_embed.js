@@ -35,7 +35,7 @@ function pageHTML() {
 h1{margin:0 0 8px;font-size:1.65rem}p{color:#475569;line-height:1.6}label{display:block;margin:10px 0 6px;font-size:.9rem;font-weight:600}textarea{width:100%;min-height:360px;border:1px solid #cbd5e1;border-radius:14px;padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}button{border:none;border-radius:999px;background:#2563eb;color:#fff;padding:10px 16px;font-weight:700;cursor:pointer}pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:14px;white-space:pre-wrap;overflow:auto;font-size:12px}ul{margin:0;padding-left:18px}.issue{border-left:4px solid #dc2626;padding:10px 12px;border-radius:10px;background:#fff5f5;margin:10px 0}.warn{border-color:#f59e0b;background:#fff9eb}.pass{border-color:#16a34a;background:#f0fdf4}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.metric{border:1px solid #dbe4f0;border-radius:14px;padding:12px;background:#f8fafc;text-align:center}.metric strong{display:block;font-size:1.4rem}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}}
 </style></head><body>
-<div class="card" style="margin-bottom:18px"><h1>♿ Accessibility Checker</h1><p>Paste HTML to scan for missing alt text, unlabeled fields, empty buttons/links, heading order problems, and missing language/title metadata.</p><pre>&lt;script src="${'${location.origin}'}/widget.js"&gt;&lt;/script&gt;</pre></div>
+<div class="card" style="margin-bottom:18px"><h1>♿ Accessibility Checker</h1><p>Paste HTML to scan for missing alt text, unlabeled fields, empty buttons/links, heading order problems, and missing language/title metadata.</p><pre>&lt;script src="<span id="embed-origin">https://your-worker.workers.dev</span>/widget.js"&gt;&lt;/script&gt;</pre></div>
 <div class="wrap">
   <section class="card">
     <label for="markup">HTML snippet</label>
@@ -60,6 +60,7 @@ h1{margin:0 0 8px;font-size:1.65rem}p{color:#475569;line-height:1.6}label{displa
   </section>
 </div>
 <script>
+document.getElementById('embed-origin').textContent=location.origin;
 const sample = document.getElementById('markup').value;
 function textOf(node){return (node.textContent||'').replace(/\s+/g,' ').trim();}
 function analyze(){

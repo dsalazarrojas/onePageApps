@@ -116,7 +116,7 @@ function renderPoll(poll,res){
   if(voted){
     card.innerHTML='<div class="question">'+escH(poll.question)+'</div>'+res.results.map(r=>'<div class="option-btn"><span style="min-width:120px">'+escH(r.option)+'</span><div class="bar-wrap"><div class="bar" style="width:'+r.pct+'%"></div></div><span class="pct">'+r.pct+'%</span></div>').join('')+'<div class="note">'+res.total+' vote'+(res.total!==1?'s':'')+'</div>';
   }else{
-    card.innerHTML='<div class="question">'+escH(poll.question)+'</div>'+poll.options.map(o=>'<button class="option-btn" onclick="vote(''+escH(o)+'')"><span>'+escH(o)+'</span></button>').join('');
+    card.innerHTML='<div class="question">'+escH(poll.question)+'</div>'+poll.options.map(o=>'<button class="option-btn" onclick="vote(\\''+escH(o)+'\\')"><span>'+escH(o)+'</span></button>').join('');
   }
 }
 async function vote(option){
@@ -127,7 +127,7 @@ async function vote(option){
 async function createPoll(){
   const id=document.getElementById('pqid').value.trim()||'default';
   const question=document.getElementById('pqtext').value.trim();
-  const options=document.getElementById('popts').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const options=document.getElementById('popts').value.split('\\n').map(s=>s.trim()).filter(Boolean);
   if(!question||options.length<2){alert('Question and at least 2 options required.');return;}
   await fetch('/poll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,question,options})});
   voted=false;await load();

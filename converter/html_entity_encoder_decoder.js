@@ -293,7 +293,7 @@ function serveMainPage() {
         }
         if (Object.prototype.hasOwnProperty.call(namedEntities, character)) {
           result += namedEntities[character];
-        } else if ((codePoint < 32 && character !== '\n' && character !== '\r' && character !== '\t') || codePoint > 126) {
+        } else if ((codePoint < 32 && character !== '\\n' && character !== '\\r' && character !== '\\t') || codePoint > 126) {
           result += '&#' + codePoint + ';';
         } else {
           result += character;

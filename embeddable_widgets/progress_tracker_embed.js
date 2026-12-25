@@ -89,7 +89,7 @@ function render(){
   if(!goals.length){el.innerHTML='<p style="color:#475569">No goals yet.</p>';return;}
   el.innerHTML=goals.map(g=>{
     const pct=Math.min(100,Math.round(g.current/g.target*100));
-    return '<div class="goal"><div class="goal-label"><span>'+escH(g.label)+(g.unit?' ('+escH(g.unit)+')':'')+'</span><button class="del" onclick="del(''+g.id+'')">✕</button></div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:'+escH(g.color)+'"></div></div><div class="pct">'+g.current+' / '+g.target+' — '+pct+'%</div></div>';
+    return '<div class="goal"><div class="goal-label"><span>'+escH(g.label)+(g.unit?' ('+escH(g.unit)+')':'')+'</span><button class="del" onclick="del(\\''+g.id+'\\')">✕</button></div><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:'+escH(g.color)+'"></div></div><div class="pct">'+g.current+' / '+g.target+' — '+pct+'%</div></div>';
   }).join('');
 }
 async function addGoal(){
