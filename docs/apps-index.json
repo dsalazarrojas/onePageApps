@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:28:06.769Z",
+  "generatedAt": "2026-12-26T05:15:09.202Z",
   "totalApps": 208,
   "apps": [
     {
@@ -18,6 +18,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "accessibility",
@@ -50,6 +64,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "alt",
@@ -82,6 +110,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "breadcrumb",
@@ -114,6 +156,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "colorblind",
@@ -146,6 +202,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "font",
@@ -176,6 +246,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "high",
@@ -205,6 +289,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "hreflang",
@@ -237,6 +335,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "keyboard",
@@ -267,6 +379,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meta",
@@ -299,6 +425,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "readability",
@@ -329,6 +469,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "robots",
@@ -361,6 +515,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "schema",
@@ -391,6 +559,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "screen",
@@ -421,6 +603,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "sitemap",
@@ -451,6 +647,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "structured",
@@ -483,6 +693,22 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "CHAT_HISTORY"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ai",
@@ -515,6 +741,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ai",
@@ -549,6 +789,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "code",
@@ -578,6 +834,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "document",
@@ -609,6 +881,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "email",
@@ -639,6 +927,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "grammar",
@@ -667,6 +971,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "grammar",
@@ -697,6 +1017,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "headline",
@@ -727,6 +1063,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -756,6 +1108,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "key",
@@ -786,6 +1154,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "knowledge",
@@ -815,6 +1199,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meeting",
@@ -845,6 +1245,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "paraphraser",
@@ -876,6 +1292,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "product",
@@ -907,6 +1339,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "product",
@@ -939,6 +1387,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "sentiment",
@@ -967,6 +1431,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "social",
@@ -998,6 +1478,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "sql",
@@ -1028,6 +1524,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "structured",
@@ -1058,6 +1570,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "text",
@@ -1086,6 +1614,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "text",
@@ -1115,6 +1659,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "text",
@@ -1143,6 +1703,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "text",
@@ -1171,6 +1747,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "tone",
@@ -1199,6 +1791,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "transcription",
@@ -1225,6 +1833,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "age",
@@ -1257,6 +1879,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "bmi",
@@ -1289,6 +1925,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "loan",
@@ -1321,6 +1971,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "tip",
@@ -1352,6 +2016,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "color",
@@ -1381,6 +2059,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "cooking",
@@ -1412,6 +2104,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "csv",
@@ -1439,6 +2145,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "document",
@@ -1464,6 +2184,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "html",
@@ -1492,6 +2226,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -1518,6 +2266,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "json",
@@ -1543,6 +2305,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "json",
@@ -1572,6 +2348,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "morse",
@@ -1600,6 +2390,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "number",
@@ -1629,6 +2433,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "roman",
@@ -1654,6 +2472,24 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "FILE_KV"
+        ],
+        "r2": [
+          "FILE_R2"
+        ],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "secure",
@@ -1683,6 +2519,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "unit",
@@ -1713,6 +2563,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "unix",
@@ -1742,6 +2606,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "video",
@@ -1769,6 +2647,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "world",
@@ -1799,6 +2691,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "xml",
@@ -1828,6 +2734,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ai",
@@ -1859,6 +2781,22 @@
       "requiredKeys": [
         "fal"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "fal"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ai",
@@ -1889,6 +2827,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "faq",
@@ -1917,6 +2871,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "landing",
@@ -1944,6 +2912,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "SURVEY_KV"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "poll",
@@ -1973,6 +2957,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "SURVEY_KV"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "poll",
@@ -2007,6 +3007,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "seo",
@@ -2035,6 +3051,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "border",
@@ -2065,6 +3095,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "box",
@@ -2095,6 +3139,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "button",
@@ -2124,6 +3182,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "color",
@@ -2155,6 +3227,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "css",
@@ -2185,6 +3271,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "flexbox",
@@ -2214,6 +3314,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "glassmorphism",
@@ -2244,6 +3358,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "base64",
@@ -2273,6 +3401,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "cron",
@@ -2305,6 +3447,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "hash",
@@ -2337,6 +3493,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "jwt",
@@ -2369,6 +3539,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "regex",
@@ -2401,6 +3585,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "url",
@@ -2433,6 +3631,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "uuid",
@@ -2465,6 +3677,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "code",
@@ -2496,6 +3722,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "concept",
@@ -2528,6 +3768,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "flashcard",
@@ -2559,6 +3815,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "formula",
@@ -2588,6 +3858,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "keyboard",
@@ -2618,6 +3902,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "language",
@@ -2649,6 +3947,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "math",
@@ -2679,6 +3991,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "mind",
@@ -2710,6 +4036,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "periodic",
@@ -2737,6 +4077,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "quiz",
@@ -2766,6 +4122,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "sticky",
@@ -2796,6 +4168,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "study",
@@ -2825,6 +4213,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "timeline",
@@ -2853,6 +4255,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "unit",
@@ -2880,6 +4296,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "vocabulary",
@@ -2909,6 +4341,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "affiliate",
@@ -2939,6 +4387,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "audio",
@@ -2966,6 +4428,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "back",
@@ -2994,6 +4470,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "calendar",
@@ -3022,6 +4514,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "cookie",
@@ -3053,6 +4559,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "countdown",
@@ -3085,6 +4605,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "dark",
@@ -3116,6 +4650,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "donation",
@@ -3146,6 +4696,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "exit",
@@ -3177,6 +4741,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "feedback",
@@ -3207,6 +4787,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "floating",
@@ -3238,6 +4832,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/embed.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "heatmap",
@@ -3267,6 +4877,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -3295,6 +4919,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "language",
@@ -3326,6 +4964,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "live",
@@ -3358,6 +5012,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "live",
@@ -3387,6 +5055,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/embed.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "newsletter",
@@ -3419,6 +5103,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "notification",
@@ -3451,6 +5149,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "poll",
@@ -3481,6 +5195,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "price",
@@ -3512,6 +5240,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "progress",
@@ -3542,6 +5286,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "quote",
@@ -3570,6 +5328,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "scroll",
@@ -3600,6 +5372,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "scroll",
@@ -3629,6 +5415,24 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "FILE_KV"
+        ],
+        "r2": [
+          "FILE_R2"
+        ],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "secure",
@@ -3661,6 +5465,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "share",
@@ -3689,6 +5509,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "shared",
@@ -3718,6 +5554,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "site",
@@ -3749,6 +5599,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "social",
@@ -3781,6 +5647,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "star",
@@ -3810,6 +5692,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "sticky",
@@ -3839,6 +5735,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "styled",
@@ -3868,6 +5778,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "survey",
@@ -3900,6 +5826,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "table",
@@ -3929,6 +5869,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "testimonial",
@@ -3961,6 +5917,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "toast",
@@ -3990,6 +5960,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "uptime",
@@ -4021,6 +6005,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "video",
@@ -4050,6 +6048,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "visitor",
@@ -4078,6 +6092,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "waitlist",
@@ -4107,6 +6137,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ascii",
@@ -4136,6 +6180,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "budget",
@@ -4166,6 +6226,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "color",
@@ -4198,6 +6272,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "confetti",
@@ -4227,6 +6315,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "crypto",
@@ -4259,6 +6361,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "currency",
@@ -4290,6 +6406,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "emoji",
@@ -4322,6 +6452,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "expense",
@@ -4354,6 +6500,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "fake",
@@ -4383,6 +6543,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "glassmorphism",
@@ -4413,6 +6587,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "gradient",
@@ -4443,6 +6631,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "invoice",
@@ -4474,6 +6676,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "loan",
@@ -4504,6 +6720,28 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "esm",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [
+          {
+            "binding": "SCHEDULER",
+            "className": "Scheduler",
+            "sqlite": true
+          }
+        ],
+        "secrets": [
+          "ADMIN_KEY"
+        ],
+        "wranglerConfigPath": "finance_business/meeting_scheduler_embed.wrangler.toml",
+        "cloudflareDeployUrl": "https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/meeting-scheduler-widget",
+        "embed": {
+          "supported": true,
+          "path": "/embed?cal=discovery",
+          "script": "/embed.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meeting",
@@ -4536,6 +6774,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meme",
@@ -4566,6 +6818,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "mortgage",
@@ -4598,6 +6864,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "neumorphism",
@@ -4630,6 +6910,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "particle",
@@ -4659,6 +6953,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "password",
@@ -4690,6 +6998,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "signature",
@@ -4721,6 +7043,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "stock",
@@ -4753,6 +7089,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "tax",
@@ -4781,6 +7131,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "team",
@@ -4812,6 +7178,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": "/widget.js"
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "tip",
@@ -4843,6 +7223,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": true,
+          "path": "/",
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "typing",
@@ -4872,6 +7268,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "ascii",
@@ -4901,6 +7311,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "colorblind",
@@ -4932,6 +7356,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "contrast",
@@ -4964,6 +7402,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "emoji",
@@ -4996,6 +7448,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "fake",
@@ -5028,6 +7494,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "password",
@@ -5060,6 +7540,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "reading",
@@ -5092,6 +7586,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "exif",
@@ -5120,6 +7628,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5148,6 +7670,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5178,6 +7714,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5208,6 +7758,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5237,6 +7801,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5267,6 +7845,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5296,6 +7888,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "image",
@@ -5324,6 +7930,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meme",
@@ -5354,6 +7974,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "qr",
@@ -5382,6 +8016,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "screenshot",
@@ -5411,6 +8059,22 @@
       "storesData": true,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "DATA"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "checklist",
@@ -5443,6 +8107,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "expense",
@@ -5473,6 +8151,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "invoice",
@@ -5505,6 +8197,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "pomodoro",
@@ -5534,6 +8240,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "team",
@@ -5564,6 +8284,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "meta",
@@ -5596,6 +8330,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "og",
@@ -5628,6 +8376,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "robots",
@@ -5657,6 +8419,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "schema",
@@ -5689,6 +8465,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "sitemap",
@@ -5721,6 +8511,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "svg",
@@ -5750,6 +8554,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "svg",
@@ -5778,6 +8596,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "svg",
@@ -5806,6 +8638,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "svg",
@@ -5835,6 +8681,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "case",
@@ -5865,6 +8725,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "duplicate",
@@ -5895,6 +8769,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "lorem",
@@ -5927,6 +8815,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "text",
@@ -5955,6 +8857,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "word",
@@ -5987,6 +8903,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "api",
@@ -6015,6 +8945,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "SUBMISSIONS"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "contact",
@@ -6047,6 +8993,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "encode",
@@ -6079,6 +9039,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "password",
@@ -6106,6 +9080,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "qr",
@@ -6136,6 +9124,22 @@
       "requiredKeys": [
         "openAI"
       ],
+      "deploy": {
+        "format": "ai-only",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [
+          "openAI"
+        ],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": null,
       "tags": [
         "regex",
@@ -6163,6 +9167,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "url",
@@ -6192,6 +9210,22 @@
       "storesData": true,
       "supportsNotifications": true,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [
+          "WAITLIST"
+        ],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "waitlist",
@@ -6224,6 +9258,20 @@
       "storesData": false,
       "supportsNotifications": false,
       "requiredKeys": [],
+      "deploy": {
+        "format": "sw",
+        "kv": [],
+        "r2": [],
+        "durableObjects": [],
+        "secrets": [],
+        "wranglerConfigPath": null,
+        "cloudflareDeployUrl": null,
+        "embed": {
+          "supported": false,
+          "path": null,
+          "script": null
+        }
+      },
       "addedAt": "2026-03-11T15:49:47-06:00",
       "tags": [
         "web",

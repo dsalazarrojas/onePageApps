@@ -516,17 +516,7 @@
               <p>Deploy with your own Cloudflare account, or publish instantly with GIC hosting — no signup required for either.</p>
             </div>
 
-            <div id="deploy-binding-note" class="mt-4 hidden space-y-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-xs leading-relaxed text-slate-700 dark:border-primary/30 dark:bg-primary/10 dark:text-slate-200">
-              <p><strong class="font-semibold text-slate-900 dark:text-white">Uses a Durable Object (<code>SCHEDULER</code>).</strong> Deploy in one click via Cloudflare — it creates the Worker and Durable Object binding automatically.</p>
-              <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/meeting-scheduler-widget" target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-sm">
-                <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
-                <span>Deploy to Cloudflare (1 click)</span>
-              </a>
-              <p class="text-[11px] text-slate-600 dark:text-slate-400">
-                Or deploy via Wrangler with <a href="finance_business/meeting_scheduler_embed.wrangler.toml" download="meeting_scheduler_embed.wrangler.toml" class="font-semibold text-primary underline">meeting_scheduler_embed.wrangler.toml</a> ·
-                <a href="embeddable-scheduling-widget.html#deploy" class="font-semibold text-primary underline">Full setup &amp; embed generator &rarr;</a>
-              </p>
-            </div>
+            <div id="deploy-binding-note" class="mt-4 hidden space-y-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-xs leading-relaxed text-slate-700 dark:border-primary/30 dark:bg-primary/10 dark:text-slate-200"></div>
 
             <div id="ai-only-deploy-details" class="hidden text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <p>This app is generated with AI, so there is no fixed source to deploy yet.</p>
@@ -558,6 +548,27 @@
               <span class="material-symbols-outlined text-[20px]">code</span>
               <span>View Source on GitHub →</span>
             </a>
+          </section>
+
+          <section id="embed-section" class="hidden surface-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-primary/15">
+                <span class="material-symbols-outlined text-xl">code</span>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Embed This Widget</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Paste your deployed Worker URL to generate ready-to-paste HTML.</p>
+              </div>
+            </div>
+            <label class="mt-4 block">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your deployed Worker URL</span>
+              <input id="preview-embed-origin" type="url" inputmode="url" autocomplete="off" placeholder="https://my-widget.your-name.workers.dev" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />
+            </label>
+            <pre id="preview-embed-code" class="mt-3 overflow-x-auto rounded-xl bg-slate-950 px-3 py-2.5 font-mono text-[11px] leading-relaxed text-slate-100"></pre>
+            <button id="copy-preview-embed-btn" type="button" class="btn-outline mt-3 w-full text-xs">
+              <span class="material-symbols-outlined text-[16px]">content_copy</span>
+              <span>Copy Embed Code</span>
+            </button>
           </section>
 
           <section class="surface-card p-6">
@@ -657,6 +668,7 @@
           <label for="deploy-script-name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200">Worker script name</label>
           <input id="deploy-script-name" type="text" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-950" placeholder="my-onepageapp-worker" />
         </div>
+        <div id="deploy-modal-secrets" class="hidden grid gap-3"></div>
       </div>
 
       <div id="deploy-modal-status" class="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-950/50 dark:text-slate-400">
@@ -960,9 +972,119 @@
       $('copy-script-btn').dataset.scriptPath = hasStaticScript ? app.scriptPath : '';
     }
 
+    function normalizeEmbedOrigin(raw) {
+      const cleaned = String(raw || '').trim();
+      if (!cleaned) return '';
+      const withProto = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+      try {
+        return new URL(withProto).origin;
+      } catch (_) {
+        return cleaned.replace(/\/+$/, '');
+      }
+    }
+
+    function buildEmbedSnippet(app, rawOrigin) {
+      const origin = normalizeEmbedOrigin(rawOrigin) || 'https://YOUR-WORKER.workers.dev';
+      const embed = app?.deploy?.embed || {};
+      const path = embed.path || '/';
+      if (embed.script === '/embed.js') {
+        return `<iframe src="${origin}${path}"\n        style="width:100%;border:0;height:720px"\n        title="${app.name}" loading="lazy"></iframe>\n<script src="${origin}/embed.js" async><\/script>`;
+      }
+      if (embed.script === '/widget.js') {
+        return `<script src="${origin}/widget.js" async><\/script>`;
+      }
+      return `<iframe src="${origin}${path}"\n        style="width:100%;border:0;height:600px"\n        title="${app.name}" loading="lazy"></iframe>`;
+    }
+
+    function refreshPreviewEmbedSnippet(app, overrideOrigin) {
+      const section = $('embed-section');
+      const embed = app?.deploy?.embed;
+      if (!section || !embed || !embed.supported || app.hasStaticScript === false) {
+        if (section) section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      const input = $('preview-embed-origin');
+      if (typeof overrideOrigin === 'string' && overrideOrigin) {
+        input.value = normalizeEmbedOrigin(overrideOrigin);
+      }
+      $('preview-embed-code').textContent = buildEmbedSnippet(app, input.value);
+    }
+
+    function renderDeployManifestUi(app) {
+      const bindingNote = $('deploy-binding-note');
+      const deploy = app?.deploy || {};
+      const kv = deploy.kv || [];
+      const r2 = deploy.r2 || [];
+      const durableObjects = deploy.durableObjects || [];
+      const secrets = deploy.secrets || [];
+      const hasRequirements = kv.length || r2.length || durableObjects.length || secrets.length || deploy.cloudflareDeployUrl || deploy.wranglerConfigPath;
+
+      if (!bindingNote || app.hasStaticScript === false || !hasRequirements) {
+        if (bindingNote) {
+          bindingNote.innerHTML = '';
+          bindingNote.classList.add('hidden');
+        }
+        return;
+      }
+
+      const badges = [
+        ...durableObjects.map((d) => `Durable Object: ${d.binding}`),
+        ...kv.map((name) => `KV: ${name}`),
+        ...r2.map((name) => `R2: ${name}`),
+        ...secrets.map((name) => `Secret: ${name}`)
+      ];
+
+      const parts = [];
+      if (badges.length) {
+        parts.push(`<div class="flex flex-wrap gap-1.5">${badges.map((b) => `<span class="rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700">${escapeHtml(b)}</span>`).join('')}</div>`);
+      }
+      if (deploy.cloudflareDeployUrl) {
+        parts.push(`<a href="${escapeHtml(deploy.cloudflareDeployUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-sm"><span class="material-symbols-outlined text-[20px]">cloud_upload</span><span>Deploy to Cloudflare (1 click)</span></a>`);
+      }
+      const footerLinks = [];
+      if (deploy.wranglerConfigPath) {
+        const fileName = deploy.wranglerConfigPath.split('/').pop();
+        footerLinks.push(`<a href="${escapeHtml(deploy.wranglerConfigPath)}" download="${escapeHtml(fileName)}" class="font-semibold text-primary underline">${escapeHtml(fileName)}</a>`);
+      }
+      if (app.workerScriptName === 'meeting_scheduler_embed') {
+        footerLinks.push(`<a href="embeddable-scheduling-widget.html#deploy" class="font-semibold text-primary underline">Full setup &amp; embed guide &rarr;</a>`);
+      }
+      if (footerLinks.length) {
+        parts.push(`<p class="text-[11px] text-slate-600 dark:text-slate-400">Wrangler config: ${footerLinks.join(' · ')}</p>`);
+      } else if (kv.length || r2.length || durableObjects.length) {
+        parts.push(`<p class="text-[11px] text-slate-600 dark:text-slate-400">Using <strong>Deploy to My Cloudflare</strong> automatically provisions and binds these resources in your account.</p>`);
+      }
+
+      bindingNote.innerHTML = parts.join('');
+      bindingNote.classList.remove('hidden');
+    }
+
+    function renderDeployModalSecrets(app) {
+      const container = $('deploy-modal-secrets');
+      if (!container) return;
+      const secrets = (app?.deploy?.secrets || []).filter((s) => typeof s === 'string' && s.trim());
+      if (!secrets.length) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+      container.innerHTML = secrets.map((secretName) => `
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+            Secret: <code>${escapeHtml(secretName)}</code> <span class="font-normal text-slate-400">(optional — can also be set later in Cloudflare)</span>
+          </label>
+          <input data-secret-name="${escapeHtml(secretName)}" type="password" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-950" placeholder="Enter ${escapeHtml(secretName)}" />
+        </div>
+      `).join('');
+      container.classList.remove('hidden');
+    }
+
     function configureAiOnlyUi(app) {
       const isAiOnly = app.hasStaticScript === false;
       const generateHref = `generate.html?seed=${encodeURIComponent(app.id)}`;
+      const deploy = app?.deploy || {};
+      const disallowGic = (deploy.durableObjects || []).length > 0 || (deploy.r2 || []).length > 0;
       $('live-demo-section').classList.toggle('hidden', isAiOnly);
       $('ai-only-demo-notice').classList.toggle('hidden', !isAiOnly);
       $('ai-only-demo-link').href = generateHref;
@@ -970,18 +1092,14 @@
       $('ai-only-deploy-details').classList.toggle('hidden', !isAiOnly);
       $('ai-only-deploy-link').href = generateHref;
       $('deploy-actions').classList.toggle('hidden', isAiOnly);
-      const bindingNote = $('deploy-binding-note');
-      const needsDo = app.workerScriptName === 'meeting_scheduler_embed' || app.id === 'meeting_scheduler_embed--finance_business';
-      if (bindingNote) {
-        bindingNote.classList.toggle('hidden', isAiOnly || !needsDo);
-      }
-      ['copy-script-btn', 'deploy-source-link'].forEach((id) => {
+      renderDeployManifestUi(app);
+      renderDeployModalSecrets(app);
+      refreshPreviewEmbedSnippet(app);
+      ['copy-script-btn', 'deploy-byo-btn', 'deploy-source-link'].forEach((id) => {
         $(id).classList.toggle('hidden', isAiOnly);
       });
-      ['deploy-byo-btn', 'deploy-gic-btn'].forEach((id) => {
-        $(id).classList.toggle('hidden', isAiOnly || needsDo);
-      });
-      $('deploy-status').classList.toggle('hidden', isAiOnly || needsDo);
+      $('deploy-gic-btn').classList.toggle('hidden', isAiOnly || disallowGic);
+      $('deploy-status').classList.toggle('hidden', isAiOnly);
       $('info-history-row').classList.toggle('hidden', isAiOnly);
     }
 
@@ -1316,12 +1434,19 @@
       if (!currentApp) return;
       $('confirm-deploy-modal').disabled = true;
 
+      const secrets = {};
+      document.querySelectorAll('#deploy-modal-secrets input[data-secret-name]').forEach((input) => {
+        const val = input.value.trim();
+        if (val) secrets[input.dataset.secretName] = val;
+      });
+
       const payload = {
         cfAccountId: $('deploy-account-id').value.trim(),
         cfApiToken: $('deploy-api-token').value.trim(),
         scriptName: $('deploy-script-name').value.trim(),
         workerJs: '',
-        secrets: {}
+        deploy: currentApp.deploy || null,
+        secrets
       };
 
       window.OnePageAppsBridge.setCloudflareDraft(payload);
@@ -1331,11 +1456,24 @@
         payload.workerJs = await fetchScript(currentApp);
         const result = await window.OnePageAppsBridge.deployByo(payload);
         window.OnePageAppsShared.track('app_deploy_byo', { source: 'preview', app_id: currentApp.id });
+        const liveUrl = result?.url || '';
+        if (liveUrl) {
+          refreshPreviewEmbedSnippet(currentApp, liveUrl);
+        }
+        const urlBanner = liveUrl
+          ? `<div class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-500/25 dark:bg-emerald-500/10"><a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="break-all text-xs font-semibold text-emerald-800 underline dark:text-emerald-200">${escapeHtml(liveUrl)}</a></div>`
+          : '';
         setDeployStatus(`
-          <div class="font-semibold">Deploy request completed for ${escapeHtml(currentApp.name)}.</div>
-          <pre class="mt-3 overflow-x-auto rounded-2xl bg-slate-950 px-4 py-3 text-xs text-slate-100">${JSON.stringify(result, null, 2)}</pre>
+          <div class="font-semibold">Deploy completed for ${escapeHtml(currentApp.name)}.</div>
+          ${urlBanner}
+          <pre class="mt-3 overflow-x-auto rounded-2xl bg-slate-950 px-4 py-3 text-xs text-slate-100">${escapeHtml(JSON.stringify(result, null, 2))}</pre>
         `, 'success', 'deploy-modal-status');
-        setDeployStatus(`Deploy request completed for <strong>${escapeHtml(currentApp.name)}</strong>. Review the modal for the Cloudflare response.`, 'success');
+        setDeployStatus(
+          liveUrl
+            ? `Deployed <strong>${escapeHtml(currentApp.name)}</strong> to <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold underline">${escapeHtml(liveUrl)}</a>.`
+            : `Deploy request completed for <strong>${escapeHtml(currentApp.name)}</strong>. Review the modal for the Cloudflare response.`,
+          'success'
+        );
       } catch (error) {
         const message = escapeHtml(error?.message || 'Deploy failed.');
         setDeployStatus(message, 'danger', 'deploy-modal-status');
@@ -1381,6 +1519,9 @@
         window.OnePageAppsShared.track('app_deploy_gic', { source: 'preview', app_id: currentApp.id });
 
         const url = result.url;
+        if (url) {
+          refreshPreviewEmbedSnippet(currentApp, url);
+        }
         const escapedUrl = escapeHtml(url);
         const embedSnippet = '<iframe src="' + url + '" style="border:0;width:100%;height:400px" loading="lazy"></iframe>';
         const expiresHtml = result.expiresAt
@@ -1485,6 +1626,18 @@
     $('theme-toggle').addEventListener('click', toggleTheme);
     $('copy-url-btn').addEventListener('click', handleCopyUrl);
     $('copy-script-btn').addEventListener('click', handleCopyScript);
+    $('preview-embed-origin').addEventListener('input', () => {
+      if (currentApp) refreshPreviewEmbedSnippet(currentApp);
+    });
+    $('copy-preview-embed-btn').addEventListener('click', () => {
+      const snippet = $('preview-embed-code').textContent;
+      copyToClipboard(snippet).then(() => {
+        flashButton($('copy-preview-embed-btn'), 'Copied!');
+        window.OnePageAppsShared.track('embed_copied', { source: 'preview', app_id: currentApp?.id || '' });
+      }).catch(() => {
+        flashButton($('copy-preview-embed-btn'), 'Copy failed');
+      });
+    });
     $('deploy-byo-btn').addEventListener('click', () => {
       window.OnePageAppsShared.track('deploy_cta_click', { source: 'preview', type: 'byo', app_id: currentApp?.id || '' });
       openDeployModal();

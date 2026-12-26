@@ -30,6 +30,26 @@ const PLATFORM_REQUIRED_KEYS = new Set([
   "cloudflareAccountID",
 ]);
 
+const KV_BINDING_OVERRIDES = Object.freeze({
+  contact_form_webhook: ["SUBMISSIONS"],
+  waitlist_collector: ["WAITLIST"],
+  poll_survey_creator: ["SURVEY_KV"],
+  poll_survey_creator_yaml: ["SURVEY_KV"],
+  ai_chatbot_widget: ["CHAT_HISTORY"],
+  secure_file_sharing: ["FILE_KV"],
+  file_upload_widget_secure: ["FILE_KV"],
+});
+
+const R2_BINDING_OVERRIDES = Object.freeze({
+  secure_file_sharing: ["FILE_R2"],
+  file_upload_widget_secure: ["FILE_R2"],
+});
+
+const STANDALONE_DEPLOY_REPOS = Object.freeze({
+  meeting_scheduler_embed:
+    "https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/meeting-scheduler-widget",
+});
+
 const STOP_WORDS = new Set([
   "a",
   "an",
@@ -160,6 +180,17 @@ function main() {
       summary.appsWithoutHelp += 1;
     }
 
+    const scriptSource = scriptLocation.resolvedPath
+      ? fs.readFileSync(scriptLocation.resolvedPath, "utf8")
+      : "";
+    const deploy = deriveDeployManifest({
+      template,
+      categoryInfo,
+      hasStaticScript,
+      scriptSource,
+      repoRoot,
+    });
+
     apps.push({
       id: `${template.workerScriptName || slugify(template.name)}--${categoryInfo.slug}`.toLowerCase(),
       name: template.name,
@@ -176,6 +207,7 @@ function main() {
       storesData: template.storesData,
       supportsNotifications: template.supportsNotifications,
       requiredKeys: template.requiredKeys,
+      deploy,
       addedAt: resolveAddedAt([
         scriptLocation.resolvedPath,
         helpExistsLocally ? localHelpPath : (helpExistsInFallback ? fallbackHelpPath : null),
@@ -803,6 +835,115 @@ function resolveContent({ localPath, fallbackPath, label, strictLocalOnly, missi
     `Missing ${label} at ${localPath} and fallback ${fallbackPath}`
   );
   return { source: "missing", resolvedPath: null };
+}
+
+function deriveDeployManifest({ template, categoryInfo, hasStaticScript, scriptSource, repoRoot }) {
+  if (!hasStaticScript) {
+    return {
+      format: "ai-only",
+      kv: [],
+      r2: [],
+      durableObjects: [],
+      secrets: [...(template.requiredKeys || [])],
+      wranglerConfigPath: null,
+      cloudflareDeployUrl: null,
+      embed: { supported: false, path: null, script: null },
+    };
+  }
+
+  const scriptName = template.workerScriptName;
+  const format = /\bexport\s+default\b/.test(scriptSource) ? "esm" : "sw";
+
+  const relativeWranglerPath = toPosixPath(categoryInfo.slug, `${scriptName}.wrangler.toml`);
+  const localWranglerPath = path.join(repoRoot, relativeWranglerPath);
+  const wranglerExists = fs.existsSync(localWranglerPath);
+  const wranglerSource = wranglerExists ? fs.readFileSync(localWranglerPath, "utf8") : "";
+
+  const durableObjects = [];
+  if (wranglerSource) {
+    const sqliteClasses = new Set();
+    const sqliteMatch = wranglerSource.match(/new_sqlite_classes\s*=\s*\[([^\]]*)\]/);
+    if (sqliteMatch) {
+      for (const m of sqliteMatch[1].matchAll(/["']([^"']+)["']/g)) {
+        sqliteClasses.add(m[1]);
+      }
+    }
+    const doBlocks = wranglerSource.split(/\[\[durable_objects\.bindings\]\]/).slice(1);
+    for (const block of doBlocks) {
+      const section = block.split(/^\s*\[/m)[0];
+      const nameMatch = section.match(/^\s*name\s*=\s*["']([^"']+)["']/m);
+      const classMatch = section.match(/^\s*class_name\s*=\s*["']([^"']+)["']/m);
+      if (nameMatch && classMatch) {
+        durableObjects.push({
+          binding: nameMatch[1],
+          className: classMatch[1],
+          sqlite: sqliteClasses.has(classMatch[1]),
+        });
+      }
+    }
+  } else if (format === "esm") {
+    for (const m of scriptSource.matchAll(/\bexport\s+class\s+([A-Za-z0-9_]+)\b/g)) {
+      const className = m[1];
+      durableObjects.push({
+        binding: className.toUpperCase(),
+        className,
+        sqlite: true,
+      });
+    }
+  }
+
+  const kvSet = new Set();
+  if (KV_BINDING_OVERRIDES[scriptName]) {
+    for (const b of KV_BINDING_OVERRIDES[scriptName]) kvSet.add(b);
+  } else if (template.storesData && durableObjects.length === 0) {
+    kvSet.add("DATA");
+  }
+
+  const r2Set = new Set(R2_BINDING_OVERRIDES[scriptName] || []);
+
+  const secretSet = new Set(template.requiredKeys || []);
+  if (/\b(?:env\.)?ADMIN_KEY\b/.test(scriptSource)) {
+    secretSet.add("ADMIN_KEY");
+  }
+  if (template.storesData && /\bRESULTS_PASSWORD\b/.test(scriptSource)) {
+    secretSet.add("RESULTS_PASSWORD");
+  }
+
+  const hasEmbedScript = /['"]\/embed\.js['"]/.test(scriptSource);
+  const hasWidgetScript = /['"]\/widget\.js['"]/.test(scriptSource);
+  const hasEmbedRoute = /['"]\/embed['"]/.test(scriptSource);
+  const embedSupported =
+    categoryInfo.slug === "embeddable_widgets" ||
+    /embed|widget/i.test(scriptName) ||
+    hasEmbedScript ||
+    hasWidgetScript ||
+    hasEmbedRoute;
+
+  let embedPath = null;
+  if (embedSupported) {
+    if (scriptName === "meeting_scheduler_embed") {
+      embedPath = "/embed?cal=discovery";
+    } else if (hasEmbedRoute) {
+      embedPath = "/embed";
+    } else {
+      embedPath = "/";
+    }
+  }
+
+  return {
+    format,
+    kv: [...kvSet],
+    r2: [...r2Set],
+    durableObjects,
+    secrets: [...secretSet],
+    wranglerConfigPath: wranglerExists ? relativeWranglerPath : null,
+    cloudflareDeployUrl: STANDALONE_DEPLOY_REPOS[scriptName] || null,
+    embed: {
+      supported: embedSupported,
+      path: embedPath,
+      script: hasEmbedScript ? "/embed.js" : (hasWidgetScript ? "/widget.js" : null),
+    },
+  };
 }
 
 function deriveTags(template, categoryInfo) {
