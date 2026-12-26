@@ -1,0 +1,17 @@
+{
+  "name": "meeting-scheduler",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_KEY": {
+        "description": "Secret password that unlocks your /admin page to set hours and manage bookings."
+      }
+    }
+  }
+}

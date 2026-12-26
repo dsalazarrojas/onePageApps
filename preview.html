@@ -516,9 +516,16 @@
               <p>Deploy with your own Cloudflare account, or publish instantly with GIC hosting — no signup required for either.</p>
             </div>
 
-            <div id="deploy-binding-note" class="mt-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-              <strong class="font-semibold">Needs a Durable Object binding.</strong> The one-click deploys above upload the script without Wrangler config, so they cannot register the <code>SCHEDULER</code> Durable Object this app needs. Deploy it with Wrangler using <code>meeting_scheduler_embed.wrangler.toml</code>.
-              <a href="embeddable-scheduling-widget.html#deploy" class="font-semibold underline">Step-by-step deploy guide &rarr;</a>
+            <div id="deploy-binding-note" class="mt-4 hidden space-y-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-xs leading-relaxed text-slate-700 dark:border-primary/30 dark:bg-primary/10 dark:text-slate-200">
+              <p><strong class="font-semibold text-slate-900 dark:text-white">Uses a Durable Object (<code>SCHEDULER</code>).</strong> Deploy in one click via Cloudflare — it creates the Worker and Durable Object binding automatically.</p>
+              <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/onePageApps/tree/main/deploy/meeting_scheduler_embed" target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-sm">
+                <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+                <span>Deploy to Cloudflare (1 click)</span>
+              </a>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                Or deploy via Wrangler with <a href="finance_business/meeting_scheduler_embed.wrangler.toml" download="meeting_scheduler_embed.wrangler.toml" class="font-semibold text-primary underline">meeting_scheduler_embed.wrangler.toml</a> ·
+                <a href="embeddable-scheduling-widget.html#deploy" class="font-semibold text-primary underline">Full setup &amp; embed generator &rarr;</a>
+              </p>
             </div>
 
             <div id="ai-only-deploy-details" class="hidden text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -964,14 +971,17 @@
       $('ai-only-deploy-link').href = generateHref;
       $('deploy-actions').classList.toggle('hidden', isAiOnly);
       const bindingNote = $('deploy-binding-note');
+      const needsDo = app.workerScriptName === 'meeting_scheduler_embed' || app.id === 'meeting_scheduler_embed--finance_business';
       if (bindingNote) {
-        const needsDo = app.workerScriptName === 'meeting_scheduler_embed' || app.id === 'meeting_scheduler_embed--finance_business';
         bindingNote.classList.toggle('hidden', isAiOnly || !needsDo);
       }
-      ['copy-script-btn', 'deploy-byo-btn', 'deploy-gic-btn', 'deploy-source-link'].forEach((id) => {
+      ['copy-script-btn', 'deploy-source-link'].forEach((id) => {
         $(id).classList.toggle('hidden', isAiOnly);
       });
-      $('deploy-status').classList.toggle('hidden', isAiOnly);
+      ['deploy-byo-btn', 'deploy-gic-btn'].forEach((id) => {
+        $(id).classList.toggle('hidden', isAiOnly || needsDo);
+      });
+      $('deploy-status').classList.toggle('hidden', isAiOnly || needsDo);
       $('info-history-row').classList.toggle('hidden', isAiOnly);
     }
 

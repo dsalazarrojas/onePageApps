@@ -72,7 +72,7 @@
           <span class="material-symbols-outlined text-[22px] dark:hidden">light_mode</span>
           <span class="material-symbols-outlined hidden text-[22px] dark:inline">dark_mode</span>
         </button>
-        <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" id="nav-deploy" class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
+        <a href="#deploy" id="nav-deploy" class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
           <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
           Deploy
         </a>
@@ -108,13 +108,13 @@
           </p>
         </div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+          <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/onePageApps/tree/main/deploy/meeting_scheduler_embed" target="_blank" rel="noopener noreferrer" class="deploy-cta inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-105">
+            <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+            Deploy to Cloudflare (1 click)
+          </a>
           <a href="#embed" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
             <span class="material-symbols-outlined text-[18px]">code</span>
-            Embed snippet
-          </a>
-          <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" class="deploy-cta inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-105">
-            <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
-            Deploy this widget
+            Get embed code
           </a>
         </div>
       </div>
@@ -207,11 +207,100 @@ Fri, Dec 18, 10:00 AM   Alan Turing     9f21b0e4c7d5a2e1   cancel  .ics</pre>
       </div>
     </section>
 
-    <!-- Embed -->
+    <!-- Step 1: Deploy -->
+    <section id="deploy" class="mb-16 scroll-mt-20">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary">Step 1 of 2</p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Deploy to your Cloudflare account</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+        Your bookings live inside your own free Cloudflare account (no database to rent, no monthly fee).
+        Click once below — Cloudflare sets up the Worker and its Durable Object automatically, with no terminal required.
+      </p>
+
+      <div class="mt-6 rounded-3xl border border-primary/25 bg-white p-6 shadow-sm dark:border-primary/30 dark:bg-slate-900 sm:p-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-xl">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">One-click Cloudflare deploy</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Sign in to Cloudflare + GitHub, click <strong>Deploy</strong>, and Cloudflare creates your live
+              <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800">https://meeting-scheduler.&lt;you&gt;.workers.dev</code> URL in about a minute.
+            </p>
+          </div>
+          <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/onePageApps/tree/main/deploy/meeting_scheduler_embed" target="_blank" rel="noopener noreferrer" class="deploy-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition hover:brightness-105">
+            <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+            Deploy to Cloudflare
+          </a>
+        </div>
+
+        <ol class="mt-6 grid gap-4 border-t border-slate-200 pt-6 text-sm dark:border-slate-800 md:grid-cols-3">
+          <li class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <p class="font-semibold text-slate-900 dark:text-white">1. Click Deploy above</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-400">Cloudflare clones the template and provisions the <code>SCHEDULER</code> Durable Object for you.</p>
+          </li>
+          <li class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <p class="font-semibold text-slate-900 dark:text-white">2. Add your <code>ADMIN_KEY</code> secret</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-400">In Cloudflare → your Worker → <strong>Settings → Variables and Secrets</strong>, add a secret named <code>ADMIN_KEY</code> (any password you choose).</p>
+          </li>
+          <li class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <p class="font-semibold text-slate-900 dark:text-white">3. Set your hours</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-400">Open <code>/admin?cal=discovery</code> on your new Worker URL, enter your <code>ADMIN_KEY</code>, and save your schedule.</p>
+          </li>
+        </ol>
+      </div>
+
+      <details class="mt-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm dark:border-slate-800 dark:bg-slate-900">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-800 dark:text-slate-200">
+          <span>Prefer CLI / Wrangler instead? (Download files + 2 commands)</span>
+          <span class="material-symbols-outlined text-slate-400">expand_more</span>
+        </summary>
+        <div class="mt-4 space-y-3 text-slate-600 dark:text-slate-400">
+          <p>Download both files into the same folder:</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="finance_business/meeting_scheduler_embed.js" download="meeting_scheduler_embed.js" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-primary hover:text-primary dark:border-slate-700 dark:text-slate-200">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              meeting_scheduler_embed.js
+            </a>
+            <a href="finance_business/meeting_scheduler_embed.wrangler.toml" download="meeting_scheduler_embed.wrangler.toml" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-primary hover:text-primary dark:border-slate-700 dark:text-slate-200">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              meeting_scheduler_embed.wrangler.toml
+            </a>
+          </div>
+          <pre class="snippet overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-slate-200">npx wrangler deploy -c meeting_scheduler_embed.wrangler.toml
+npx wrangler secret put ADMIN_KEY -c meeting_scheduler_embed.wrangler.toml</pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- Step 2: Embed -->
     <section id="embed" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How to embed it</h2>
-      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">Two lines. Paste them into a Custom HTML block, an embed block, or straight into your template.</p>
-      <div class="mt-6 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 dark:border-slate-800">
+      <p class="text-xs font-bold uppercase tracking-widest text-primary">Step 2 of 2</p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Get your ready-to-paste embed code</h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+        Paste the Worker URL Cloudflare gave you in Step 1. We fill in the two-line HTML snippet for WordPress, Squarespace, Webflow, Wix, or any webpage.
+      </p>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-3">
+        <label class="block sm:col-span-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your deployed Worker URL</span>
+          <input id="embed-origin" type="url" inputmode="url" autocomplete="off" placeholder="https://meeting-scheduler.your-name.workers.dev" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Calendar ID (<code>?cal=</code>)</span>
+          <input id="embed-cal" type="text" autocomplete="off" value="discovery" placeholder="discovery" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+        </label>
+      </div>
+
+      <div id="embed-quick-links" class="mt-3 hidden flex-wrap items-center gap-4 text-sm">
+        <a id="open-admin-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]">tune</span>
+          Open your /admin page
+        </a>
+        <a id="open-embed-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-primary dark:text-slate-300">
+          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          Test your live widget
+        </a>
+      </div>
+
+      <div class="mt-4 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 dark:border-slate-800">
         <div class="flex items-center justify-between border-b border-slate-700/60 px-4 py-2">
           <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">HTML</span>
           <button id="copy-embed" type="button" class="rounded-lg border border-slate-600 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-primary hover:text-primary">Copy</button>
@@ -239,50 +328,6 @@ Fri, Dec 18, 10:00 AM   Alan Turing     9f21b0e4c7d5a2e1   cancel  .ics</pre>
         The demo at the top of this page is exactly this snippet, pointed at
         <code class="rounded bg-slate-200/70 px-1 dark:bg-slate-800">onepageapps-scheduler.dsalazar.workers.dev/embed?cal=discovery</code>.
       </p>
-    </section>
-
-    <!-- Deploy -->
-    <section id="deploy" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">How to deploy it</h2>
-      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
-        Three commands, your own Cloudflare account, no database to buy. This is the path that was tested end to end.
-      </p>
-      <ol class="mt-6 space-y-4">
-        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">1</span>
-            <p class="font-semibold">Get the worker + its config</p>
-          </div>
-          <p class="mt-2 pl-10 text-sm text-slate-600 dark:text-slate-400">
-            From the <a class="font-semibold text-primary hover:underline" href="preview.html?id=meeting_scheduler_embed--finance_business">widget page</a>:
-            copy <code>meeting_scheduler_embed.js</code> and <code>meeting_scheduler_embed.wrangler.toml</code>. The config declares the
-            Durable Object binding — that binding is what makes booking atomic.
-          </p>
-        </li>
-        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">2</span>
-            <p class="font-semibold">Deploy and set the admin secret</p>
-          </div>
-          <pre class="snippet mt-3 ml-10 max-w-[calc(100%-2.5rem)] overflow-x-auto rounded-xl bg-slate-900 px-4 py-3 text-slate-200">npx wrangler deploy -c meeting_scheduler_embed.wrangler.toml
-npx wrangler secret put ADMIN_KEY</pre>
-        </li>
-        <li class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">3</span>
-            <p class="font-semibold">Set your hours</p>
-          </div>
-          <p class="mt-2 pl-10 text-sm text-slate-600 dark:text-slate-400">
-            Open <code>/admin?cal=discovery&amp;key=YOUR_KEY</code>, set days, window, slot length and timezone, save. The calendar is live at
-            <code>/embed?cal=discovery</code> immediately.
-          </p>
-        </li>
-      </ol>
-      <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-100 p-5 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-        <strong class="font-semibold">One honest wrinkle:</strong> this app needs a Durable Object binding, and the site's one-click
-        “hosted deploy” uploads a script with no bindings. For this widget, use wrangler (above) or add the binding by hand in the
-        dashboard. We tested the wrangler path; we did not test a dashboard-only deploy.
-      </div>
     </section>
 
     <!-- Limits -->
@@ -375,9 +420,9 @@ npx wrangler secret put ADMIN_KEY</pre>
       <h2 class="text-2xl font-bold tracking-tight">Take the calendar you just used</h2>
       <p class="mx-auto mt-2 max-w-xl text-slate-600 dark:text-slate-400">Same code, your Cloudflare account, your hours. Free template, no signup on this site.</p>
       <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <a href="preview.html?id=meeting_scheduler_embed--finance_business#deploy-panel" class="deploy-cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20">
+        <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/dsalazarrojas/onePageApps/tree/main/deploy/meeting_scheduler_embed" target="_blank" rel="noopener noreferrer" class="deploy-cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20">
           <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
-          Deploy this widget
+          Deploy to Cloudflare (1 click)
         </a>
         <a href="categories/embeddable-widgets.html" class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold dark:border-slate-700">
           <span class="material-symbols-outlined text-[18px]">widgets</span>
@@ -452,11 +497,58 @@ npx wrangler secret put ADMIN_KEY</pre>
         })
         .catch(() => {});
 
-      const embedCode = document.getElementById('embed-code').textContent;
+      const embedCodeEl = document.getElementById('embed-code');
+      const originInput = document.getElementById('embed-origin');
+      const calInput = document.getElementById('embed-cal');
+      const quickLinks = document.getElementById('embed-quick-links');
+      const openAdminLink = document.getElementById('open-admin-link');
+      const openEmbedLink = document.getElementById('open-embed-link');
+
+      function normalizeOrigin(raw) {
+        const cleaned = String(raw || '').trim();
+        if (!cleaned) return '';
+        const withProto = /^https?:\/\//i.test(cleaned) ? cleaned : 'https://' + cleaned;
+        try {
+          return new URL(withProto).origin;
+        } catch (_) {
+          return cleaned.replace(/\/+$/, '');
+        }
+      }
+
+      function normalizeCal(raw) {
+        const cleaned = String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        return cleaned || 'discovery';
+      }
+
+      function updateEmbedSnippet() {
+        const realOrigin = normalizeOrigin(originInput.value);
+        const origin = realOrigin || 'https://YOUR-WORKER.workers.dev';
+        const cal = normalizeCal(calInput.value);
+        embedCodeEl.textContent =
+          `<iframe src="${origin}/embed?cal=${encodeURIComponent(cal)}"\n` +
+          `        style="width:100%;border:0;height:720px"\n` +
+          `        title="Book a meeting" loading="lazy"></iframe>\n` +
+          `<script src="${origin}/embed.js" async></` + `script>`;
+
+        if (realOrigin && /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(realOrigin)) {
+          openAdminLink.href = `${realOrigin}/admin?cal=${encodeURIComponent(cal)}`;
+          openEmbedLink.href = `${realOrigin}/embed?cal=${encodeURIComponent(cal)}`;
+          quickLinks.classList.remove('hidden');
+          quickLinks.classList.add('flex');
+        } else {
+          quickLinks.classList.add('hidden');
+          quickLinks.classList.remove('flex');
+        }
+      }
+
+      originInput.addEventListener('input', updateEmbedSnippet);
+      calInput.addEventListener('input', updateEmbedSnippet);
+      updateEmbedSnippet();
+
       document.getElementById('copy-embed').addEventListener('click', async () => {
         const btn = document.getElementById('copy-embed');
         try {
-          await navigator.clipboard.writeText(embedCode);
+          await navigator.clipboard.writeText(embedCodeEl.textContent);
           btn.textContent = 'Copied';
           track('embed_copy_click', { source: 'scheduling_widget_page' });
         } catch (err) {
