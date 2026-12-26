@@ -121,7 +121,7 @@ async function loadQuiz(){
 async function submit(){
   if(!quiz)return;
   const d=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quizId:quiz.id,answers})}).then(r=>r.json());
-  document.getElementById('quiz-body').innerHTML='<div class="score">'+d.score+' / '+d.total+' ('+d.pct+'%)</div>'+d.details.map(r=>'<div class="result-row '+(r.isCorrect?'correct':'wrong')+'">'+escH(r.question)+'<br>Your answer: '+escH(r.given)||'(none)+'  Correct: '+escH(r.correct)+'</div>').join('');
+  document.getElementById('quiz-body').innerHTML='<div class="score">'+d.score+' / '+d.total+' ('+d.pct+'%)</div>'+d.details.map(r=>'<div class="result-row '+(r.isCorrect?'correct':'wrong')+'">'+escH(r.question)+'<br>Your answer: '+(escH(r.given)||'(none)')+'  Correct: '+escH(r.correct)+'</div>').join('');
 }
 async function saveQuiz(){
   const id=document.getElementById('qid').value.trim()||'default';

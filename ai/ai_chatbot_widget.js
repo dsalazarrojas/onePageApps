@@ -274,7 +274,7 @@ function servePage() {
       history.forEach(item => {
         const div = document.createElement('div');
         div.className = 'message ' + (item.role === 'assistant' ? 'assistant' : 'user');
-        div.innerHTML = escapeHtml(item.content).replace(/\n/g, '<br>');
+        div.innerHTML = escapeHtml(item.content).replace(/\\n/g, '<br>');
         messages.insertBefore(div, typing);
       });
       localStorage.setItem(historyKeyName, JSON.stringify(history));
@@ -321,7 +321,7 @@ function servePage() {
         const response = await fetch('/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, sessionId, history })
+          body: JSON.stringify({ message: text, sessionId, history: history.slice(0, -1) })
         });
         const data = await response.json();
         if (!response.ok) {

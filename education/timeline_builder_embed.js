@@ -159,7 +159,7 @@ function pageHTML() {
   function update() {
     const cfg = currentConfig();
     const encoded = encodeURIComponent(JSON.stringify(cfg));
-    const snippet = '<script src="' + location.origin + '/widget.js" data-config="' + encoded + '"><\\/script>';
+    const snippet = '<script src="' + location.origin + '/widget.js" data-config="' + encoded + '"><\/script>';
     document.getElementById('output').textContent = snippet;
     document.getElementById('preview').src = '/?embed=1&config=' + encoded;
   }

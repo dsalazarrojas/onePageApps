@@ -392,7 +392,7 @@ Here are more: code, test, live, demo.</textarea>
           '<td>' + (index + 1) + '</td>' +
           '<td>' + match.index + '</td>' +
           '<td><code>' + escapeHtml(match.text || '(empty match)') + '</code></td>' +
-          '<td>' + escapeHtml(groupLines.join('\n')).replace(/\n/g, '<br>') + '</td>' +
+          '<td>' + escapeHtml(groupLines.join('\\n')).replace(/\\n/g, '<br>') + '</td>' +
           '</tr>';
       }).join('');
     }

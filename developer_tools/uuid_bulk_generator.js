@@ -213,7 +213,7 @@ function serveMainPage() {
         list.push(prefix + formatUuid(uuidV4(), format) + suffix);
       }
 
-      document.getElementById('outputArea').value = list.join('\n');
+      document.getElementById('outputArea').value = list.join('\\n');
       document.getElementById('generatedCount').textContent = count.toLocaleString('en-US') + ' UUID' + (count === 1 ? '' : 's') + ' generated';
       document.getElementById('formatSummary').textContent = 'Format: ' + format;
       showMessage('Generated ' + count + ' UUID' + (count === 1 ? '' : 's') + ' locally in your browser.', 'success');

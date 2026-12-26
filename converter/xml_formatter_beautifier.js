@@ -204,7 +204,7 @@ function serveMainPage() {
       '  </book>',
       '  <book id="bk102" available="true"/>',
       '</catalog>'
-    ].join('\n');
+    ].join('\\n');
 
     const xmlInput = document.getElementById('xmlInput');
     const xmlOutput = document.getElementById('xmlOutput');
@@ -298,7 +298,7 @@ function serveMainPage() {
           if (xml.startsWith('</', index)) {
             const end = findTagEnd(xml, index);
             const raw = xml.slice(index, end + 1);
-            const match = raw.match(/^<\s*\/\s*([A-Za-z_][\w:.-]*)\s*>$/);
+            const match = raw.match(/^<\\s*\\/\\s*([A-Za-z_][\\w:.-]*)\\s*>$/);
             if (!match) throw new Error('Malformed XML: invalid closing tag near ' + raw);
             tokens.push({ type: 'close', name: match[1], raw: raw });
             index = end + 1;
@@ -314,9 +314,9 @@ function serveMainPage() {
 
           const end = findTagEnd(xml, index);
           const raw = xml.slice(index, end + 1);
-          const match = raw.match(/^<\s*([A-Za-z_][\w:.-]*)\b/);
+          const match = raw.match(/^<\\s*([A-Za-z_][\\w:.-]*)\\b/);
           if (!match) throw new Error('Malformed XML: invalid opening tag near ' + raw);
-          const selfClosing = /\/\s*>$/.test(raw);
+          const selfClosing = /\\/\\s*>$/.test(raw);
           tokens.push({ type: selfClosing ? 'self' : 'open', name: match[1], raw: raw });
           index = end + 1;
         } else {
@@ -427,7 +427,7 @@ function serveMainPage() {
 
       for (const token of tokens) {
         if (token.type === 'text') {
-          const normalized = token.raw.replace(/\s+/g, ' ').trim();
+          const normalized = token.raw.replace(/\\s+/g, ' ').trim();
           if (normalized) {
             lines.push('  '.repeat(indent) + normalized);
           }
@@ -446,7 +446,7 @@ function serveMainPage() {
         }
       }
 
-      return lines.join('\n');
+      return lines.join('\\n');
     }
 
     function minifyTokens(tokens) {

@@ -193,8 +193,8 @@ function copyJSON(){
 function downloadCSV(){
   if(!lastData){alert('Generate data first.');return;}
   const types=selectedTypes;
-  let csv=types.join(',')+'\n';
-  lastData.forEach(r=>{csv+=types.map(t=>'"'+(r[t]||'').toString().replace(/"/g,'""')+'"').join(',')+'\n';});
+  let csv=types.join(',')+'\\n';
+  lastData.forEach(r=>{csv+=types.map(t=>'"'+(r[t]||'').toString().replace(/"/g,'""')+'"').join(',')+'\\n';});
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
   a.download='fake_data.csv';
